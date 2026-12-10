@@ -124,6 +124,7 @@ body{
  filter:blur(3px);
  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
  animation:lightMove 4s ease-in-out infinite alternate;
+ pointer-events:none;
 }
 
 .light.one{
@@ -159,8 +160,6 @@ body{
  opacity:.12;
  transform:rotate(-12deg);
 }
-
-/* 힙노 로고 */
 
 .hypno-stage-logo{
  position:absolute;
@@ -258,7 +257,9 @@ body{
  filter:drop-shadow(0 0 5px #4bdfff);
 }
 
-/* 버섯단 */
+/* =================================
+   버섯단
+================================= */
 
 .fans{
  position:absolute;
@@ -293,6 +294,14 @@ body{
 .fan:nth-child(5){
  --hair:#c28b43;
  --dress:#413052;
+}
+
+/* 내부 요소 분리 */
+
+.fan-body{
+ position:relative;
+ width:100%;
+ height:100%;
 }
 
 .fan-hair{
@@ -385,16 +394,25 @@ body{
  right:-5px;
  top:75px;
  z-index:7;
+ pointer-events:none;
 }
 
 /* =================================
    레벨별 버섯단 움직임
 ================================= */
 
+/* 이동 애니메이션 */
+
 .arena.moving .fan{
- animation:fanMove var(--fan-speed,1.5s)
- ease-in-out infinite alternate;
+ animation:
+ fanMove
+ var(--fan-speed,1.5s)
+ ease-in-out
+ infinite alternate;
+ will-change:left,top;
 }
+
+/* 서로 다른 타이밍 */
 
 .arena.moving .fan:nth-child(even){
  animation-delay:.3s;
@@ -404,39 +422,58 @@ body{
  animation-delay:.6s;
 }
 
+/* 좌우 + 위아래 이동 */
+
 @keyframes fanMove{
 
- from{
-  translate:var(--move-left,-7px) 0;
+ 0%{
+  left:var(--move-left,0px);
+  top:0px;
  }
 
- to{
-  translate:var(--move-right,7px) var(--move-y,-5px);
+ 100%{
+  left:var(--move-right,0px);
+  top:var(--move-y,0px);
  }
 
 }
 
 /* 물에 맞았을 때 */
 
-.fan.hit{
- animation:hit .6s ease-in-out!important;
+.fan.hit .fan-body{
+ animation:fanHit .6s ease-in-out;
 }
 
-@keyframes hit{
- 0%{transform:translateY(0) rotate(0)}
- 35%{transform:translateY(-35px) rotate(-12deg)}
- 65%{transform:translateY(-10px) rotate(12deg)}
- 100%{transform:translateY(0) rotate(0)}
+@keyframes fanHit{
+
+ 0%{
+  transform:translateY(0) rotate(0);
+ }
+
+ 35%{
+  transform:translateY(-35px) rotate(-12deg);
+ }
+
+ 65%{
+  transform:translateY(-10px) rotate(12deg);
+ }
+
+ 100%{
+  transform:translateY(0) rotate(0);
+ }
+
 }
 
-/* 응원 */
+/* 응원 동작 */
 
-.fans.cheering .fan{
- animation:cheer .35s ease-in-out 3;
+.fans.cheering .fan-body{
+ animation:fanCheer .35s ease-in-out 3;
 }
 
-@keyframes cheer{
- 50%{transform:translateY(-15px)}
+@keyframes fanCheer{
+ 50%{
+  transform:translateY(-15px);
+ }
 }
 
 /* 물줄기 */
@@ -974,17 +1011,13 @@ body{
  <!-- 제이플로우 -->
 
  <div class="band-member dj-member">
-  <img
-   src="./1796884909166.png"
-   alt="J-FLOW DJ">
+  <img src="./1796884909166.png" alt="J-FLOW DJ">
  </div>
 
  <!-- 정열이 -->
 
  <div class="band-member drummer-member">
-  <img
-   src="./1796884799118.png"
-   alt="JUNGYEOL DRUM">
+  <img src="./1796884799118.png" alt="JUNGYEOL DRUM">
  </div>
 
  <!-- 짱유 -->
@@ -1119,7 +1152,9 @@ body{
 
 <script>
 
-/* SUPABASE */
+/* =================================
+   SUPABASE
+================================= */
 
 const SUPABASE_URL =
 "https://phraewojdrvwxrjadpwo.supabase.co";
@@ -1137,7 +1172,9 @@ const db = window.supabase.createClient(
 let rankSaved=false;
 
 
-/* 기본 설정 */
+/* =================================
+   기본 설정
+================================= */
 
 let score=0;
 let stage=1;
@@ -1152,8 +1189,12 @@ let started=false;
 let dragX=0;
 let dragY=0;
 
+let lastPointerX=0;
+let lastPointerY=0;
+
 let specialCharges=3;
 let goldTarget=null;
+
 let audioCtx=null;
 let soundEnabled=true;
 
@@ -1164,14 +1205,22 @@ const fans=document.getElementById("fans");
 const aim=document.getElementById("aim");
 
 
-/* 짱유 포즈 */
+/* =================================
+   짱유 포즈
+================================= */
 
 const poses={
+
  idle:"./1796870221870.png",
+
  hold:"./1796872840974.png",
+
  raise:"./1796873018666.png",
+
  finish:"./1796873106257.png",
+
  spray:"./20261210_122641.png"
+
 };
 
 
@@ -1182,9 +1231,13 @@ const poses={
  "./1796884909166.png",
  "./1796884799118.png"
 ].forEach(src=>{
+
  const img=new Image();
+
  img.src=src;
+
 });
+
 
 function setPose(name){
 
@@ -1199,7 +1252,9 @@ function setPose(name){
 }
 
 
-/* 효과음 */
+/* =================================
+   효과음
+================================= */
 
 function getAudio(){
 
@@ -1218,7 +1273,9 @@ function getAudio(){
  if(audioCtx.state==="suspended")audioCtx.resume();
 
  return audioCtx;
+
 }
+
 
 function playTone(freq,duration,volume,type="sine"){
 
@@ -1227,6 +1284,7 @@ function playTone(freq,duration,volume,type="sine"){
  if(!ctx)return;
 
  const osc=ctx.createOscillator();
+
  const gain=ctx.createGain();
 
  osc.type=type;
@@ -1241,12 +1299,15 @@ function playTone(freq,duration,volume,type="sine"){
  );
 
  osc.connect(gain);
+
  gain.connect(ctx.destination);
 
  osc.start();
+
  osc.stop(ctx.currentTime+duration);
 
 }
+
 
 function playNoise(duration,volume,filterType,frequency){
 
@@ -1271,6 +1332,7 @@ function playNoise(duration,volume,filterType,frequency){
  const filter=ctx.createBiquadFilter();
 
  filter.type=filterType;
+
  filter.frequency.value=frequency;
 
  const gain=ctx.createGain();
@@ -1283,12 +1345,15 @@ function playNoise(duration,volume,filterType,frequency){
  );
 
  source.connect(filter);
+
  filter.connect(gain);
+
  gain.connect(ctx.destination);
 
  source.start();
 
 }
+
 
 function soundStart(){
 
@@ -1300,6 +1365,7 @@ function soundStart(){
 
 }
 
+
 function soundBottle(){
 
  playNoise(.15,.06,"highpass",1800);
@@ -1307,6 +1373,7 @@ function soundBottle(){
  playTone(180,.12,.035,"square");
 
 }
+
 
 function soundWater(){
 
@@ -1318,6 +1385,7 @@ function soundWater(){
 
 }
 
+
 function soundSplash(){
 
  playNoise(.28,.16,"lowpass",850);
@@ -1325,6 +1393,7 @@ function soundSplash(){
  playTone(260,.13,.05);
 
 }
+
 
 function soundScore(){
 
@@ -1335,6 +1404,7 @@ function soundScore(){
  setTimeout(()=>playTone(1100,.2,.07),200);
 
 }
+
 
 function soundCombo(){
 
@@ -1349,6 +1419,7 @@ function soundCombo(){
 
 }
 
+
 function soundGold(){
 
  [700,1000,1400,1700].forEach((n,i)=>{
@@ -1362,6 +1433,7 @@ function soundGold(){
 
 }
 
+
 function soundClear(){
 
  [523,659,784,1046].forEach((n,i)=>{
@@ -1374,6 +1446,7 @@ function soundClear(){
  });
 
 }
+
 
 function soundSpecial(){
 
@@ -1389,7 +1462,9 @@ function soundSpecial(){
 }
 
 
-/* 버섯단 생성 */
+/* =================================
+   버섯단 생성
+================================= */
 
 for(let i=0;i<5;i++){
 
@@ -1399,19 +1474,23 @@ for(let i=0;i<5;i++){
 
  fan.innerHTML=`
 
-  <div class="fan-hair"></div>
+  <div class="fan-body">
 
-  <div class="fan-face"></div>
+   <div class="fan-hair"></div>
 
-  <div class="mushroom-cap"></div>
+   <div class="fan-face"></div>
 
-  <div class="fan-dress"></div>
+   <div class="mushroom-cap"></div>
 
-  ${
-   i===0
-   ? '<img class="flag" src="./1796867635419.png">'
-   : '<img class="lightstick" src="./1796867670521.png">'
-  }
+   <div class="fan-dress"></div>
+
+   ${
+    i===0
+    ? '<img class="flag" src="./1796867635419.png">'
+    : '<img class="lightstick" src="./1796867670521.png">'
+   }
+
+  </div>
 
  `;
 
@@ -1438,61 +1517,33 @@ function updateStage(){
 
  const fanList=[...fans.children];
 
- /* 스테이지 1 */
 
- if(stage===1){
-
-  fanList.forEach(fan=>{
-
-   fan.style.setProperty("--move-left","0px");
-   fan.style.setProperty("--move-right","0px");
-   fan.style.setProperty("--move-y","0px");
-
-  });
-
-  document.getElementById("instruction").textContent=
-   "버섯단 3명을 맞혀보자!";
-
- }
-
- /* 스테이지 2 */
+ /* 스테이지별 배경 */
 
  if(stage===2){
 
-  arena.classList.add("stage2","moving");
-
-  document.getElementById("instruction").textContent=
-   "움직이는 버섯단을 맞혀보자!";
+  arena.classList.add("stage2");
 
  }
-
- /* 스테이지 3 */
 
  if(stage===3){
 
-  arena.classList.add("stage3","moving");
-
-  document.getElementById("instruction").textContent=
-   "버섯단이 더 빠르게 움직인다! 🍄";
+  arena.classList.add("stage3");
 
  }
-
- /* 스테이지 4 이상 */
 
  if(stage>=4){
 
-  arena.classList.add("stage4","moving");
-
-  document.getElementById("instruction").textContent=
-   "최고 난이도에 도전!";
+  arena.classList.add("stage4");
 
  }
 
- /* 레벨별 속도 */
+
+ /* 이동 속도 */
 
  const speed=Math.max(
-  .55,
-  1.6-(stage-2)*.18
+  .65,
+  1.8-Math.max(0,stage-2)*.22
  );
 
  arena.style.setProperty(
@@ -1500,40 +1551,70 @@ function updateStage(){
   speed+"s"
  );
 
- /* 레벨별 이동 거리 */
 
- const amplitude=Math.min(
-  30,
-  7+(stage-2)*6
- );
+ /* 이동 거리 */
 
- const vertical=Math.min(
-  22,
-  4+(stage-2)*5
- );
+ const amplitude=stage===1
+  ?0
+  :Math.min(38,8+(stage-2)*7);
+
+ const vertical=stage===1
+  ?0
+  :Math.min(24,3+(stage-2)*4);
+
 
  fanList.forEach((fan,index)=>{
 
-  const variation=index%2===0?1:.8;
+  const direction=index%2===0?1:-1;
+
+  const variation=index%3===0?1:.75;
 
   const move=amplitude*variation;
 
   fan.style.setProperty(
    "--move-left",
-   -move+"px"
+   (-move*direction)+"px"
   );
 
   fan.style.setProperty(
    "--move-right",
-   move+"px"
+   (move*direction)+"px"
   );
 
   fan.style.setProperty(
    "--move-y",
-   -vertical+"px"
+   (-vertical*variation)+"px"
   );
 
  });
+
+
+ /* 움직임 활성화 */
+
+ if(stage>=2){
+
+  arena.classList.add("moving");
+
+ }
+
+
+ /* 안내 문구 */
+
+ const messages=[
+
+  "버섯단 3명을 맞혀보자!",
+
+  "움직이는 버섯단을 맞혀보자!",
+
+  "버섯단이 더 빠르게 움직인다! 🍄",
+
+  "최고 난이도에 도전!"
+
+ ];
+
+ document.getElementById("instruction").textContent=
+  messages[Math.min(stage-1,3)];
+
 
  /* 황금 버섯 */
 
@@ -1546,7 +1627,9 @@ function updateStage(){
 }
 
 
-/* 시작 */
+/* =================================
+   시작
+================================= */
 
 function startGame(){
 
@@ -1564,7 +1647,9 @@ function startGame(){
 }
 
 
-/* 드래그 */
+/* =================================
+   드래그
+================================= */
 
 hero.addEventListener("pointerdown",e=>{
 
@@ -1579,11 +1664,15 @@ hero.addEventListener("pointerdown",e=>{
  dragX=0;
  dragY=0;
 
+ lastPointerX=e.clientX;
+ lastPointerY=e.clientY;
+
  setPose("hold");
 
  soundBottle();
 
 });
+
 
 hero.addEventListener("pointermove",e=>{
 
@@ -1591,19 +1680,22 @@ hero.addEventListener("pointermove",e=>{
 
  e.preventDefault();
 
- dragX=Math.max(
-  -100,
-  Math.min(100,e.movementX+dragX)
- );
+ const dx=e.clientX-lastPointerX;
 
- dragY=Math.max(
-  -100,
-  Math.min(100,e.movementY+dragY)
- );
+ const dy=e.clientY-lastPointerY;
+
+ lastPointerX=e.clientX;
+
+ lastPointerY=e.clientY;
+
+ dragX=Math.max(-100,Math.min(100,dragX+dx));
+
+ dragY=Math.max(-100,Math.min(100,dragY+dy));
 
  updateAim();
 
 });
+
 
 function updateAim(){
 
@@ -1628,9 +1720,11 @@ function updateAim(){
  );
 
  aim.setAttribute("x1",sx);
+
  aim.setAttribute("y1",sy);
 
  aim.setAttribute("x2",tx);
+
  aim.setAttribute("y2",ty);
 
  aim.style.display="block";
@@ -1638,11 +1732,14 @@ function updateAim(){
 }
 
 
-/* 발사 */
+/* =================================
+   발사
+================================= */
 
 hero.addEventListener("pointerup",releaseBottle);
 
 hero.addEventListener("pointercancel",releaseBottle);
+
 
 function releaseBottle(){
 
@@ -1708,11 +1805,14 @@ function releaseBottle(){
 }
 
 
-/* 물줄기 */
+/* =================================
+   물줄기 생성
+================================= */
 
 function createStream(sx,sy,tx,ty){
 
  const dx=tx-sx;
+
  const dy=ty-sy;
 
  const distance=Math.hypot(dx,dy);
@@ -1724,6 +1824,7 @@ function createStream(sx,sy,tx,ty){
  stream.className="water-stream";
 
  stream.style.left=sx+"px";
+
  stream.style.top=sy+"px";
 
  stream.style.width=distance+"px";
@@ -1734,6 +1835,7 @@ function createStream(sx,sy,tx,ty){
 
  setTimeout(()=>stream.remove(),700);
 
+
  for(let i=0;i<14;i++){
 
   const drop=document.createElement("div");
@@ -1741,6 +1843,7 @@ function createStream(sx,sy,tx,ty){
   drop.className="drop";
 
   drop.style.left=sx+"px";
+
   drop.style.top=sy+"px";
 
   drop.style.setProperty(
@@ -1771,6 +1874,7 @@ function createSplash(x,y){
  splash.className="splash";
 
  splash.style.left=(x-32)+"px";
+
  splash.style.top=(y-32)+"px";
 
  arena.appendChild(splash);
@@ -1780,11 +1884,16 @@ function createSplash(x,y){
 }
 
 
-/* 일반 공격 */
+/* =================================
+   일반 공격
+================================= */
 
 function shootWater(sx,sy,tx,ty){
 
  soundWater();
+
+
+ /* 황금 버섯 공격 */
 
  if(goldTarget){
 
@@ -1796,6 +1905,7 @@ function shootWater(sx,sy,tx,ty){
   if(distance<100){
 
    const gx=goldTarget.x;
+
    const gy=goldTarget.y;
 
    createStream(sx,sy,gx,gy);
@@ -1808,9 +1918,13 @@ function shootWater(sx,sy,tx,ty){
 
  }
 
+
  const a=arena.getBoundingClientRect();
 
  const list=[...fans.children];
+
+
+ /* 가까운 버섯단 선택 */
 
  const targets=list.map((fan,index)=>{
 
@@ -1831,6 +1945,7 @@ function shootWater(sx,sy,tx,ty){
  }).sort((p,q)=>
   Math.abs(p.x-tx)-Math.abs(q.x-tx)
  ).slice(0,3);
+
 
  const hr=hero.getBoundingClientRect();
 
@@ -1854,6 +1969,7 @@ function shootWater(sx,sy,tx,ty){
 
  ];
 
+
  targets.forEach(target=>{
 
   sources.forEach(source=>{
@@ -1868,6 +1984,7 @@ function shootWater(sx,sy,tx,ty){
   });
 
  });
+
 
  setTimeout(()=>{
 
@@ -1885,6 +2002,7 @@ function shootWater(sx,sy,tx,ty){
 
   });
 
+
   fans.classList.add("cheering");
 
   setTimeout(
@@ -1899,16 +2017,22 @@ function shootWater(sx,sy,tx,ty){
 }
 
 
-/* 콤보 및 점수 */
+/* =================================
+   콤보 및 점수
+================================= */
 
 function registerHit(basePoints){
 
  const now=Date.now();
 
  if(now-lastHit<4000){
+
   combo++;
+
  }else{
+
   combo=1;
+
  }
 
  lastHit=now;
@@ -1922,6 +2046,7 @@ function registerHit(basePoints){
  hits++;
 
  document.getElementById("score").textContent=score;
+
 
  if(combo>=2){
 
@@ -1937,6 +2062,7 @@ function registerHit(basePoints){
 
  }
 
+
  updateProgress();
 
  if(hits>=3){
@@ -1948,7 +2074,7 @@ function registerHit(basePoints){
 }
 
 
-/* 콤보 */
+/* 콤보 표시 */
 
 function showCombo(n){
 
@@ -1965,7 +2091,9 @@ function showCombo(n){
 }
 
 
-/* 황금 버섯 */
+/* =================================
+   황금 버섯
+================================= */
 
 function spawnGold(){
 
@@ -2000,6 +2128,7 @@ function spawnGold(){
  showToast("GOLDEN MUSHROOM!");
 
  soundGold();
+
 
  setTimeout(()=>{
 
@@ -2041,7 +2170,9 @@ function hitGold(){
 }
 
 
-/* 특수 공격 */
+/* =================================
+   특수 공격
+================================= */
 
 function specialAttack(){
 
@@ -2078,6 +2209,7 @@ function specialAttack(){
 
  ];
 
+
  const targets=[...fans.children].map(fan=>{
 
   const fr=fan.getBoundingClientRect();
@@ -2094,9 +2226,11 @@ function specialAttack(){
 
  });
 
+
  setPose("spray");
 
  soundWater();
+
 
  targets.forEach((target,i)=>{
 
@@ -2125,6 +2259,7 @@ function specialAttack(){
 
  });
 
+
  setTimeout(()=>{
 
   fans.classList.add("cheering");
@@ -2140,11 +2275,13 @@ function specialAttack(){
 
  },850);
 
+
  setTimeout(()=>{
 
   setPose("finish");
 
  },1000);
+
 
  setTimeout(()=>{
 
@@ -2157,7 +2294,9 @@ function specialAttack(){
 }
 
 
-/* 진행 표시 */
+/* =================================
+   진행 표시
+================================= */
 
 function updateProgress(){
 
@@ -2172,7 +2311,9 @@ function updateProgress(){
 }
 
 
-/* 스테이지 클리어 */
+/* =================================
+   스테이지 클리어
+================================= */
 
 function clearStage(){
 
@@ -2204,7 +2345,9 @@ function clearStage(){
 }
 
 
-/* 토스트 */
+/* =================================
+   토스트
+================================= */
 
 function showToast(message){
 
@@ -2221,7 +2364,9 @@ function showToast(message){
 }
 
 
-/* 온라인 랭킹 */
+/* =================================
+   온라인 랭킹
+================================= */
 
 async function showRank(){
 
@@ -2325,7 +2470,7 @@ async function saveRanking(){
 }
 
 
-/* TOP 10 */
+/* TOP 10 불러오기 */
 
 async function loadRankings(){
 
@@ -2412,7 +2557,9 @@ async function loadRankings(){
 }
 
 
-/* 메뉴 */
+/* =================================
+   메뉴
+================================= */
 
 function showRules(){
 
@@ -2446,7 +2593,9 @@ function toggleMusic(){
 }
 
 
-/* 재시작 */
+/* =================================
+   재시작
+================================= */
 
 function restart(){
 
@@ -2501,7 +2650,9 @@ function restart(){
 }
 
 
-/* 최초 스테이지 설정 */
+/* =================================
+   최초 실행
+================================= */
 
 updateStage();
 
