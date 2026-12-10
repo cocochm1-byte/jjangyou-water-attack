@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>JJANGYOU WATER ATTACK</title>
 
 <style>
@@ -10,199 +10,272 @@
 
 body {
   margin:0;
-  background:#09070d;
+  background:#08050e;
   color:white;
   font-family:Arial,sans-serif;
-  text-align:center;
-}
-
-h1 {
-  color:#ff394d;
-  font-size:30px;
-  margin:25px 0 12px;
-  letter-spacing:3px;
-}
-
-.subtitle {
-  color:#bbb;
-  font-size:19px;
-  margin-bottom:25px;
-}
-
-.stage {
-  position:relative;
-  width:100%;
-  max-width:500px;
-  height:760px;
-  margin:auto;
   overflow:hidden;
-  border-radius:25px;
-  background:radial-gradient(
-    ellipse at center,
-    #461025 0%,
-    #1b0b19 65%,
-    #100b12 100%
-  );
+  touch-action:pan-y;
 }
 
-/* 배경 로고 */
+.app {
+  width:100%;
+  max-width:480px;
+  height:100svh;
+  margin:auto;
+  position:relative;
+  overflow:hidden;
+  background:#130819;
+}
 
-.back-logo {
+/* 상단 메뉴 */
+
+.topbar {
+  height:85px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#100817;
+  border-bottom:1px solid #54254f;
+  position:relative;
+  z-index:20;
+}
+
+.stage-label {
+  background:#29122e;
+  border:1px solid #a33d9d;
+  border-radius:17px;
+  padding:9px 13px;
+  font-size:12px;
+  color:#ff8edb;
+}
+
+.stage-label strong {
+  display:block;
+  color:white;
+  font-size:17px;
+}
+
+.hud {
+  display:flex;
+  gap:7px;
+}
+
+.hud button {
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  background:#25112d;
+  color:white;
+  border:1px solid #67366c;
+  font-size:19px;
+}
+
+.points {
+  min-width:65px;
+  padding:12px 7px;
+  text-align:center;
+  border-radius:14px;
+  background:#160d20;
+  border:1px solid #67366c;
+  font-weight:bold;
+  color:#83eaff;
+}
+
+/* 공연장 */
+
+.arena {
+  position:relative;
+  height:calc(100svh - 175px);
+  min-height:500px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 65%,
+    #562044 0%,
+    #28102c 48%,
+    #100817 100%);
+}
+
+/* 무대 조명 */
+
+.light {
   position:absolute;
-  top:35px;
-  left:50%;
-  transform:translateX(-50%);
-  width:190px;
-  height:190px;
-  object-fit:contain;
+  top:0;
+  width:100px;
+  height:500px;
+  transform-origin:top center;
+  opacity:.35;
+  filter:blur(3px);
+  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
+  animation:lightMove 4s ease-in-out infinite alternate;
+}
+
+.light.one {
+  left:5%;
+  background:linear-gradient(#63dfff,transparent);
+}
+
+.light.two {
+  left:35%;
+  background:linear-gradient(#fa45c8,transparent);
+  animation-delay:1s;
+}
+
+.light.three {
+  right:5%;
+  background:linear-gradient(#b65cff,transparent);
+  animation-delay:2s;
+}
+
+@keyframes lightMove {
+  from { transform:rotate(-15deg); }
+  to { transform:rotate(18deg); }
+}
+
+/* 배경 글자 */
+
+.stage-logo {
+  position:absolute;
+  top:35%;
+  width:100%;
+  text-align:center;
+  font-size:38px;
+  font-weight:900;
+  color:#e99bff;
   opacity:.12;
+  transform:rotate(-12deg);
 }
 
 /* 짱유 */
 
 .hero {
   position:absolute;
-  top:20px;
-  left:50%;
-  transform:translateX(-50%);
-  width:300px;
-  height:490px;
-  z-index:2;
+  left:-5px;
+  bottom:85px;
+  width:57%;
+  height:440px;
+  z-index:4;
 }
 
-.hero > img {
+.hero img {
   width:100%;
   height:100%;
   object-fit:contain;
-  object-position:center;
-  filter:drop-shadow(0 0 12px #000);
+  object-position:bottom;
+  filter:drop-shadow(0 0 15px #000);
 }
 
-/* 물병을 든 팔 */
+/* 물병과 팔 */
 
-.water-arm {
+.throw-rig {
   position:absolute;
-  width:150px;
-  height:190px;
-  right:-10px;
-  top:105px;
-  z-index:5;
-  transform-origin:12px 182px;
-  pointer-events:none;
+  left:29%;
+  bottom:265px;
+  width:125px;
+  height:155px;
+  z-index:8;
+  touch-action:none;
+  cursor:grab;
 }
 
-.water-arm svg {
+.throw-rig.dragging {
+  cursor:grabbing;
+}
+
+.forearm {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100px;
+  height:130px;
+}
+
+.forearm svg {
   width:100%;
   height:100%;
-  overflow:visible;
 }
 
-.water-arm.throw {
-  animation:armThrow .75s ease-in-out;
-}
+/* 물병 */
 
-@keyframes armThrow {
-  0% {
-    transform:rotate(-8deg);
-  }
-  25% {
-    transform:rotate(-28deg);
-  }
-  65% {
-    transform:rotate(75deg);
-  }
-  85% {
-    transform:rotate(25deg);
-  }
-  100% {
-    transform:rotate(-8deg);
-  }
-}
-
-/* 물줄기 */
-
-.water-stream {
+.bottle {
   position:absolute;
-  height:7px;
-  border-radius:20px;
-  transform-origin:left center;
-  transform:rotate(var(--angle)) scaleX(0);
+  top:0;
+  left:48px;
+  width:43px;
+  height:105px;
+  border-radius:9px 9px 12px 12px;
   background:linear-gradient(
     90deg,
-    #eaffff,
-    #48dfff,
-    transparent
+    #56c7ed,
+    #b4f5ff,
+    #53c6eb
   );
-  box-shadow:0 0 12px #55dfff;
-  animation:streamShoot .4s ease-out forwards;
-  z-index:9;
-  pointer-events:none;
+  border:2px solid white;
+  box-shadow:0 0 15px #56dfff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#16799b;
+  font-size:10px;
+  font-weight:bold;
 }
 
-@keyframes streamShoot {
-  0% {
-    transform:rotate(var(--angle)) scaleX(0);
-    opacity:1;
-  }
-  100% {
-    transform:rotate(var(--angle)) scaleX(1);
-    opacity:0;
-  }
-}
-
-/* 물방울 */
-
-.drop {
+.bottle:before {
+  content:"";
   position:absolute;
-  width:12px;
-  height:18px;
-  background:#8beaff;
-  border-radius:50% 50% 50% 0;
-  box-shadow:0 0 12px #4bdfff;
-  animation:fly .7s ease-out forwards;
-  z-index:10;
-  pointer-events:none;
+  top:-13px;
+  width:21px;
+  height:14px;
+  background:#69dfff;
+  border-radius:4px 4px 0 0;
 }
 
-@keyframes fly {
-  0% {
-    transform:translate(0,0) scale(.4) rotate(-45deg);
-    opacity:1;
-  }
-  100% {
-    transform:translate(var(--dx),var(--dy))
-    scale(1.8) rotate(45deg);
-    opacity:0;
-  }
-}
-
-/* 물 튀는 효과 */
-
-.splash {
+.bottle:after {
+  content:"";
   position:absolute;
-  width:42px;
-  height:32px;
-  background:radial-gradient(
-    circle,
-    #d9fbff,
-    #65ddff 60%,
-    transparent 75%
-  );
-  border-radius:50%;
-  animation:splashPop .5s ease-out forwards;
-  z-index:11;
+  top:30px;
+  width:27px;
+  height:3px;
+  background:white;
+}
+
+/* 팔 휘두르기 */
+
+.throw-rig.swing {
+  animation:swing .65s ease-in-out;
+}
+
+@keyframes swing {
+  0% {
+    transform:translate(0,0) rotate(0);
+  }
+  35% {
+    transform:translate(15px,-25px) rotate(-45deg);
+  }
+  65% {
+    transform:translate(30px,5px) rotate(30deg);
+  }
+  100% {
+    transform:translate(0,0) rotate(0);
+  }
+}
+
+/* 조준선 */
+
+.aim-line {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:7;
   pointer-events:none;
 }
 
-@keyframes splashPop {
-  0% {
-    transform:scale(.2);
-    opacity:1;
-  }
-  100% {
-    transform:scale(2);
-    opacity:0;
-  }
+.aim-line line {
+  stroke:#8beaff;
+  stroke-width:3;
+  stroke-dasharray:8 7;
+  filter:drop-shadow(0 0 5px #4bdfff);
 }
 
 /* 버섯단 */
@@ -215,607 +288,822 @@ h1 {
   display:flex;
   justify-content:space-around;
   align-items:flex-end;
-  padding:0 5px;
-  z-index:6;
+  z-index:9;
+  padding:0 3px;
 }
 
 .fan {
   position:relative;
   width:19%;
-  height:190px;
-  --hair:#49302d;
-  --dress:#56334b;
-  --skin:#f1c09d;
+  height:170px;
+  --hair:#51302f;
+  --dress:#593047;
 }
 
-.fan:nth-child(2) {
-  --hair:#49302d;
-  --dress:#573047;
-}
-
+.fan:nth-child(2) { --dress:#593047; }
 .fan:nth-child(3) {
   --hair:#8b405c;
   --dress:#293d59;
 }
-
 .fan:nth-child(4) {
   --hair:#6b4930;
   --dress:#56372d;
 }
-
 .fan:nth-child(5) {
   --hair:#c28b43;
   --dress:#413052;
 }
 
-.hair {
+.fan-hair {
   position:absolute;
-  top:30px;
+  top:31px;
   left:50%;
   transform:translateX(-50%);
-  width:66px;
+  width:60px;
   height:75px;
   background:var(--hair);
-  border-radius:45% 45% 35% 35%;
-  z-index:1;
+  border-radius:45%;
 }
 
-.hair:before {
-  content:"";
-  position:absolute;
-  top:-5px;
-  left:5px;
-  width:55px;
-  height:30px;
-  background:var(--hair);
-  border-radius:50%;
-}
-
-.hair:after {
-  content:"";
-  position:absolute;
-  bottom:0;
-  left:-5px;
-  width:15px;
-  height:45px;
-  background:var(--hair);
-  border-radius:50%;
-}
-
-.face {
+.fan-face {
   position:absolute;
   top:42px;
   left:50%;
   transform:translateX(-50%);
-  width:55px;
-  height:63px;
+  width:52px;
+  height:59px;
+  background:#f1c09d;
   border-radius:45%;
-  background:var(--skin);
-  z-index:3;
+  z-index:2;
 }
 
-.eye {
+.fan-face:before {
+  content:"•   •";
   position:absolute;
-  top:26px;
-  left:13px;
-  width:5px;
-  height:6px;
-  background:#29202a;
-  border-radius:50%;
+  top:22px;
+  left:10px;
+  color:#30202a;
+  font-size:15px;
 }
 
-.eye.right {
-  left:37px;
-}
-
-.mouth {
+.fan-face:after {
+  content:"⌣";
   position:absolute;
-  top:43px;
-  left:22px;
-  width:12px;
-  height:6px;
-  border-bottom:2px solid #bd6871;
-  border-radius:50%;
+  top:35px;
+  left:20px;
+  color:#bd6871;
 }
 
-.cap {
+.mushroom-cap {
   position:absolute;
-  top:7px;
+  top:5px;
   left:50%;
   transform:translateX(-50%);
-  width:76px;
-  height:48px;
+  width:72px;
+  height:46px;
+  border-radius:60% 60% 30% 30%;
   background:
     radial-gradient(circle at 25% 35%,white 0 5px,transparent 6px),
     radial-gradient(circle at 65% 25%,white 0 5px,transparent 6px),
     radial-gradient(circle at 80% 65%,white 0 4px,transparent 5px),
     #ed4053;
-  border-radius:60% 60% 30% 30%;
-  z-index:5;
+  z-index:4;
 }
 
-.neck {
-  position:absolute;
-  top:94px;
-  left:50%;
-  transform:translateX(-50%);
-  width:19px;
-  height:17px;
-  background:var(--skin);
-  z-index:2;
-}
-
-.dress {
+.fan-dress {
   position:absolute;
   bottom:0;
   left:50%;
   transform:translateX(-50%);
   width:88px;
-  height:83px;
+  height:78px;
   background:var(--dress);
-  border-radius:20px 20px 5px 5px;
   clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);
-  z-index:2;
 }
-
-.arm {
-  position:absolute;
-  top:108px;
-  width:12px;
-  height:49px;
-  background:var(--skin);
-  border-radius:20px;
-  z-index:3;
-}
-
-.arm.left {
-  left:5px;
-  transform:rotate(25deg);
-}
-
-.arm.right {
-  right:5px;
-  transform:rotate(-25deg);
-}
-
-/* 깃발 */
 
 .flag {
   position:absolute;
-  width:145px;
-  height:155px;
+  width:105px;
+  height:120px;
   object-fit:contain;
-  left:-43px;
+  left:-28px;
   top:15px;
-  z-index:8;
+  z-index:7;
 }
-
-/* 응원봉 */
 
 .lightstick {
   position:absolute;
-  width:43px;
-  height:78px;
+  width:40px;
+  height:72px;
   object-fit:contain;
   right:-5px;
-  top:76px;
-  z-index:8;
+  top:75px;
+  z-index:7;
 }
 
-/* 응원 */
+/* 물 맞는 동작 */
 
-.fans.cheering .fan {
-  animation:cheer .35s ease-in-out 3;
+.fan.hit {
+  animation:hit .6s ease-in-out;
 }
 
-@keyframes cheer {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-12px); }
+@keyframes hit {
+  0% { transform:translateY(0) rotate(0); }
+  35% { transform:translateY(-35px) rotate(-12deg); }
+  65% { transform:translateY(-10px) rotate(12deg); }
+  100% { transform:translateY(0) rotate(0); }
 }
 
-/* 점수 */
+/* 물줄기 */
 
-.count {
-  color:#83eaff;
-  font-size:29px;
+.water-stream {
+  position:absolute;
+  height:9px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    #8beaff,
+    white,
+    #42cfff
+  );
+  border-radius:20px;
+  transform-origin:left center;
+  animation:shoot .45s ease-out forwards;
+  z-index:12;
+  box-shadow:0 0 15px #4bdfff;
+  pointer-events:none;
+}
+
+@keyframes shoot {
+  0% { transform:rotate(var(--angle)) scaleX(0); opacity:1; }
+  100% { transform:rotate(var(--angle)) scaleX(1); opacity:0; }
+}
+
+/* 물방울 */
+
+.drop {
+  position:absolute;
+  width:12px;
+  height:18px;
+  background:#8beaff;
+  border-radius:50% 50% 50% 0;
+  box-shadow:0 0 12px #4bdfff;
+  z-index:13;
+  animation:fly .7s ease-out forwards;
+  pointer-events:none;
+}
+
+@keyframes fly {
+  to {
+    transform:translate(var(--dx),var(--dy)) scale(.4);
+    opacity:0;
+  }
+}
+
+.splash {
+  position:absolute;
+  width:55px;
+  height:45px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    white,
+    #71e6ff 45%,
+    transparent 75%
+  );
+  z-index:14;
+  animation:splash .5s ease-out forwards;
+}
+
+@keyframes splash {
+  to {
+    transform:scale(2.5);
+    opacity:0;
+  }
+}
+
+/* 점수판 */
+
+.bottom-ui {
+  height:90px;
+  background:#0b0710;
+  border-top:1px solid #51234e;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:7px;
+}
+
+.instruction {
+  color:#ff9de3;
+  font-size:14px;
   font-weight:bold;
-  margin:35px 0;
-  text-shadow:0 0 15px #38dfff;
 }
 
-/* 버튼 */
+.progress {
+  display:flex;
+  gap:8px;
+}
 
-button {
-  background:#ed2447;
-  border:0;
-  border-radius:60px;
+.progress span {
+  width:13px;
+  height:13px;
+  background:#555;
+  border-radius:50%;
+}
+
+.progress span.done {
+  background:#7deaff;
+  box-shadow:0 0 10px #7deaff;
+}
+
+/* 시작 화면 */
+
+.start-screen {
+  position:absolute;
+  inset:0;
+  z-index:50;
+  background:rgba(10,3,17,.94);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px;
+}
+
+.start-card {
+  width:100%;
+  padding:30px 22px;
+  text-align:center;
+  border-radius:28px;
+  background:linear-gradient(145deg,#32113d,#170b25);
+  border:1px solid #783b78;
+  box-shadow:0 0 35px #a12b9c44;
+}
+
+.start-card small {
+  color:#ff8edb;
+  letter-spacing:4px;
+}
+
+.start-card h1 {
+  font-size:43px;
+  line-height:1.1;
+  margin:20px 0;
   color:white;
-  font-size:23px;
+}
+
+.start-card h1 span {
+  color:#ff579d;
+}
+
+.start-card p {
+  color:#d7bfdc;
+  line-height:1.8;
+  font-size:15px;
+}
+
+.rule {
+  margin:12px 0;
+  padding:14px;
+  background:#ffffff0c;
+  border:1px solid #ffffff12;
+  border-radius:15px;
+  text-align:left;
+  font-size:14px;
+}
+
+.start-button {
+  width:100%;
+  margin-top:20px;
+  padding:19px;
+  border:0;
+  border-radius:50px;
+  background:linear-gradient(90deg,#ff8edb,#f02c8c);
+  color:#280d28;
   font-weight:bold;
-  padding:22px 35px;
-  box-shadow:0 0 25px #ed244766;
-  cursor:pointer;
+  font-size:21px;
 }
 
-button:active {
-  transform:scale(.94);
+.hidden { display:none !important; }
+
+.toast {
+  position:absolute;
+  top:45%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:30;
+  color:#8beaff;
+  font-size:29px;
+  font-weight:900;
+  text-shadow:0 0 20px #4bdfff;
+  pointer-events:none;
+  opacity:0;
 }
 
-button:disabled {
-  opacity:.7;
+.toast.show {
+  animation:toast .8s ease-out;
 }
 
-.footer {
-  color:#aaa;
-  margin:30px 0;
+@keyframes toast {
+  0% { opacity:0; transform:translate(-50%,0) scale(.5); }
+  30% { opacity:1; transform:translate(-50%,-20px) scale(1.2); }
+  100% { opacity:0; transform:translate(-50%,-70px) scale(1); }
 }
 
-@media(max-width:380px) {
-  .stage {
-    height:700px;
-  }
-
-  .hero {
-    height:440px;
-    width:270px;
-  }
-
-  .count {
-    font-size:24px;
-  }
-
-  button {
-    font-size:19px;
-  }
+@media(max-height:700px) {
+  .arena { height:calc(100svh - 155px); }
+  .hero { height:360px; }
+  .throw-rig { bottom:220px; }
+  .fan { height:145px; }
+  .bottom-ui { height:70px; }
 }
 </style>
 </head>
 
 <body>
 
-<h1>🍄 JJANGYOU 🍄</h1>
-<div class="subtitle">500ml WATER ATTACK!</div>
+<div class="app">
 
-<div class="stage" id="stage">
+<header class="topbar">
 
-<img class="back-logo"
-src="./1000033930-removebg-preview%20(1).png">
+  <div class="stage-label">
+    STAGE <strong id="stageNumber">1 · 1-1</strong>
+  </div>
 
-<!-- 짱유 -->
+  <div class="hud">
+    <div class="points">
+      <span id="score">0</span> PT
+    </div>
+    <button onclick="showRules()">▦</button>
+    <button onclick="showRank()">🏆</button>
+    <button onclick="toggleMusic()">♫</button>
+    <button onclick="restart()">↻</button>
+  </div>
 
-<div class="hero">
+</header>
 
-  <img src="./1796870221870.png">
+<div class="arena" id="arena">
 
-  <!-- 팔과 물병이 짱유에 붙어 움직임 -->
+  <div class="light one"></div>
+  <div class="light two"></div>
+  <div class="light three"></div>
 
-  <div class="water-arm" id="waterArm">
+  <div class="stage-logo">DON'T STOP</div>
 
-    <svg viewBox="0 0 170 200">
+  <!-- 짱유 -->
 
-      <!-- 팔 -->
+  <div class="hero">
+    <img src="./1796870221870.png">
+  </div>
 
-      <path
-        d="M12 185 Q38 145 82 105"
-        stroke="#e9b394"
-        stroke-width="29"
-        fill="none"
-        stroke-linecap="round"
-      />
+  <!-- 물병과 팔 -->
 
-      <!-- 물병 -->
+  <div class="throw-rig" id="throwRig">
 
-      <g transform="rotate(-15 113 75)">
+    <div class="forearm">
+      <svg viewBox="0 0 110 140">
+        <path d="M10 135 Q30 90 65 75"
+          stroke="#e9b394"
+          stroke-width="27"
+          fill="none"
+          stroke-linecap="round"/>
+        <ellipse cx="66" cy="72"
+          rx="19" ry="15"
+          fill="#e9b394"/>
+      </svg>
+    </div>
 
-        <rect
-          x="94" y="25"
-          width="38" height="105"
-          rx="9"
-          fill="#8beaff"
-          fill-opacity=".85"
-          stroke="white"
-          stroke-width="3"
-        />
+    <div class="bottle" id="bottle">
+      500ml
+    </div>
 
-        <rect
-          x="103" y="12"
-          width="20" height="17"
-          rx="3"
-          fill="#55dfff"
-        />
+  </div>
 
-        <path
-          d="M98 53 L128 53"
-          stroke="white"
-          stroke-width="3"
-        />
+  <!-- 조준선 -->
 
-        <text
-          x="113" y="88"
-          text-anchor="middle"
-          font-size="10"
-          fill="#16799b"
-        >500ml</text>
+  <svg class="aim-line" id="aimLine">
+    <line id="aim" x1="0" y1="0" x2="0" y2="0"
+      style="display:none"/>
+  </svg>
 
-        <!-- 물 나오는 입구 -->
+  <!-- 버섯단 -->
 
-        <circle
-          id="waterNozzle"
-          cx="113" cy="13"
-          r="5"
-          fill="#d9fbff"
-        />
+  <div class="fans" id="fans"></div>
 
-      </g>
+  <div class="toast" id="toast">SPLASH!</div>
 
-      <!-- 손바닥 -->
+</div>
 
-      <ellipse
-        cx="91" cy="105"
-        rx="22" ry="17"
-        fill="#e9b394"
-        transform="rotate(-30 91 105)"
-      />
+<div class="bottom-ui">
 
-      <!-- 손가락 -->
+  <div class="instruction" id="instruction">
+    물병을 왼쪽 위로 당겼다가 놓아!
+  </div>
 
-      <path
-        d="M83 96 Q94 85 105 97"
-        stroke="#e9b394"
-        stroke-width="10"
-        fill="none"
-        stroke-linecap="round"
-      />
+  <div class="progress" id="progress">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
 
-      <path
-        d="M90 112 Q103 119 116 108"
-        stroke="#e9b394"
-        stroke-width="9"
-        fill="none"
-        stroke-linecap="round"
-      />
+</div>
 
-    </svg>
+<!-- 시작 화면 -->
+
+<div class="start-screen" id="startScreen">
+
+  <div class="start-card">
+
+    <small>HYPNOSIS THERAPY GAME</small>
+
+    <h1>
+      JJANGYOU<br>
+      <span>WATER ATTACK!</span>
+    </h1>
+
+    <p>
+      공연장이 뜨거워졌다!<br>
+      짱유와 함께 버섯단을 향해<br>
+      시원하게 물을 뿌려보자!
+    </p>
+
+    <div class="rule">
+      ① 물병을 손가락으로 뒤로 당기기
+    </div>
+
+    <div class="rule">
+      ② 조준선을 확인하기
+    </div>
+
+    <div class="rule">
+      ③ 손가락을 놓으면 물 공격!
+    </div>
+
+    <button class="start-button" onclick="startGame()">
+      무대 입장하기
+    </button>
 
   </div>
 
 </div>
 
-<!-- 버섯단 -->
-
-<div class="fans" id="fans">
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-    <img class="flag"
-    src="./1796867635419.png">
-  </div>
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="neck"></div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-</div>
-
-</div>
-
-<div class="count">
-💦 WATER HIT : <span id="score">0</span>
-</div>
-
-<button id="sprayButton" onclick="spray()">
-💦 짱유 물 뿌리기!!
-</button>
-
-<div class="footer">
-DON'T STOP, KEEP GOING 🍄
 </div>
 
 <script>
 
 let score = 0;
+let stage = 1;
+let hits = 0;
 let busy = false;
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let dragX = 0;
+let dragY = 0;
 
-function spray() {
+const arena = document.getElementById("arena");
+const rig = document.getElementById("throwRig");
+const bottle = document.getElementById("bottle");
+const aim = document.getElementById("aim");
+const fans = document.getElementById("fans");
+
+/* 버섯단 생성 */
+
+const colors = [
+  "#573047",
+  "#293d59",
+  "#56372d",
+  "#413052",
+  "#493047"
+];
+
+for(let i=0;i<5;i++){
+
+  const fan = document.createElement("div");
+  fan.className = "fan";
+
+  fan.innerHTML = `
+    <div class="fan-hair"></div>
+    <div class="fan-face"></div>
+    <div class="mushroom-cap"></div>
+    <div class="fan-dress"></div>
+    ${i===0
+      ? '<img class="flag" src="./1796867635419.png">'
+      : '<img class="lightstick" src="./1796867670521.png">'
+    }
+  `;
+
+  fans.appendChild(fan);
+
+}
+
+/* 게임 시작 */
+
+function startGame(){
+
+  document.getElementById("startScreen")
+    .classList.add("hidden");
+
+  showToast("LET'S GO!");
+
+}
+
+/* 조작 시작 */
+
+bottle.addEventListener("pointerdown",function(e){
 
   if(busy) return;
 
+  e.preventDefault();
+
+  dragging = true;
+
+  const r = rig.getBoundingClientRect();
+
+  startX = r.left;
+  startY = r.top;
+
+  dragX = 0;
+  dragY = 0;
+
+  rig.classList.add("dragging");
+
+  bottle.setPointerCapture(e.pointerId);
+
+});
+
+/* 물병 당기기 */
+
+bottle.addEventListener("pointermove",function(e){
+
+  if(!dragging) return;
+
+  const dx = e.clientX - (startX + 68);
+  const dy = e.clientY - (startY + 45);
+
+  dragX = Math.max(-65,Math.min(30,dx));
+  dragY = Math.max(-65,Math.min(35,dy));
+
+  rig.style.transform =
+    `translate(${dragX}px,${dragY}px)`;
+
+  updateAim();
+
+});
+
+/* 조준선 */
+
+function updateAim(){
+
+  const r = rig.getBoundingClientRect();
+  const a = arena.getBoundingClientRect();
+
+  const x = r.left - a.left + 70 + dragX;
+  const y = r.top - a.top + 45 + dragY;
+
+  const tx = x - dragX * 3;
+  const ty = y - dragY * 3;
+
+  aim.setAttribute("x1",x);
+  aim.setAttribute("y1",y);
+  aim.setAttribute("x2",tx);
+  aim.setAttribute("y2",ty);
+
+  aim.style.display="block";
+
+}
+
+/* 물병 놓기 */
+
+bottle.addEventListener("pointerup",releaseBottle);
+bottle.addEventListener("pointercancel",releaseBottle);
+
+function releaseBottle(){
+
+  if(!dragging) return;
+
+  dragging = false;
   busy = true;
 
-  const stage = document.getElementById("stage");
-  const arm = document.getElementById("waterArm");
-  const fans = document.getElementById("fans");
-  const button = document.getElementById("sprayButton");
+  rig.classList.remove("dragging");
+  aim.style.display="none";
 
-  button.disabled = true;
+  const a = arena.getBoundingClientRect();
 
-  // 팔을 뒤로 젖혔다가 앞으로 휘두르기
+  const r = rig.getBoundingClientRect();
 
-  arm.classList.remove("throw");
-  void arm.offsetWidth;
-  arm.classList.add("throw");
+  const sx = r.left - a.left + 70 + dragX;
+  const sy = r.top - a.top + 45 + dragY;
 
-  // 물 발사
+  const targetX = sx - dragX * 3;
+  const targetY = sy - dragY * 3;
 
-  setTimeout(() => {
+  /* 팔 휘두르기 */
 
-    const nozzle = document.getElementById("waterNozzle");
-    const start = nozzle.getBoundingClientRect();
-    const base = stage.getBoundingClientRect();
+  rig.style.transform = "";
 
-    const sx = start.left + start.width / 2 - base.left;
-    const sy = start.top + start.height / 2 - base.top;
+  rig.classList.remove("swing");
+  void rig.offsetWidth;
+  rig.classList.add("swing");
 
-    const targets = [...fans.querySelectorAll(".fan")];
+  /* 목표 관객 선택 */
 
-    targets.forEach((fan) => {
+  const fanList = [...fans.children];
 
-      const r = fan.getBoundingClientRect();
+  const index = Math.max(
+    0,
+    Math.min(
+      4,
+      Math.round(targetX / a.width * 5 - 0.5)
+    )
+  );
 
-      const tx = r.left + r.width / 2 - base.left;
-      const ty = r.top + 65 - base.top;
+  const target = fanList[index];
+  const fr = target.getBoundingClientRect();
 
-      const dx = tx - sx;
-      const dy = ty - sy;
+  const tx = fr.left + fr.width/2 - a.left;
+  const ty = fr.top + 55 - a.top;
 
-      const distance = Math.hypot(dx,dy);
-      const angle = Math.atan2(dy,dx) * 180 / Math.PI;
+  /* 물줄기 발사 */
 
-      // 물줄기
+  setTimeout(()=>{
 
-      const stream = document.createElement("div");
+    shootWater(sx,sy,tx,ty,target);
 
-      stream.className = "water-stream";
-      stream.style.left = sx + "px";
-      stream.style.top = sy + "px";
-      stream.style.width = distance + "px";
-      stream.style.setProperty("--angle",angle + "deg");
+  },220);
 
-      stage.appendChild(stream);
+  /* 원위치 */
 
-      setTimeout(() => stream.remove(),450);
+  setTimeout(()=>{
 
-      // 물방울
+    rig.classList.remove("swing");
+    rig.style.transform="";
 
-      for(let i=0; i<7; i++) {
+    busy=false;
 
-        const drop = document.createElement("div");
+  },1100);
 
-        drop.className = "drop";
-        drop.style.left = sx + "px";
-        drop.style.top = sy + "px";
+}
 
-        drop.style.setProperty(
-          "--dx",
-          (dx + Math.random()*35 - 17) + "px"
-        );
+/* 물 공격 */
 
-        drop.style.setProperty(
-          "--dy",
-          (dy + Math.random()*35 - 17) + "px"
-        );
+function shootWater(sx,sy,tx,ty,target){
 
-        stage.appendChild(drop);
+  const dx = tx-sx;
+  const dy = ty-sy;
 
-        setTimeout(() => drop.remove(),800);
+  const distance = Math.hypot(dx,dy);
+  const angle = Math.atan2(dy,dx)*180/Math.PI;
 
-      }
+  const stream = document.createElement("div");
 
-      // 버섯단에게 물이 튀는 효과
+  stream.className="water-stream";
 
-      setTimeout(() => {
+  stream.style.left=sx+"px";
+  stream.style.top=sy+"px";
+  stream.style.width=distance+"px";
+  stream.style.setProperty("--angle",angle+"deg");
 
-        const splash = document.createElement("div");
+  arena.appendChild(stream);
 
-        splash.className = "splash";
-        splash.style.left = (tx - 21) + "px";
-        splash.style.top = (ty - 15) + "px";
+  setTimeout(()=>stream.remove(),500);
 
-        stage.appendChild(splash);
+  /* 물방울 */
 
-        setTimeout(() => splash.remove(),550);
+  for(let i=0;i<30;i++){
 
-      },550);
+    const drop=document.createElement("div");
 
-    });
+    drop.className="drop";
 
-    // 버섯단 응원
+    drop.style.left=sx+"px";
+    drop.style.top=sy+"px";
 
-    fans.classList.add("cheering");
+    drop.style.setProperty(
+      "--dx",
+      (dx+Math.random()*70-35)+"px"
+    );
 
-    // 점수
+    drop.style.setProperty(
+      "--dy",
+      (dy+Math.random()*70-35)+"px"
+    );
 
-    score += targets.length;
+    arena.appendChild(drop);
 
-    document.getElementById("score").textContent = score;
+    setTimeout(()=>drop.remove(),800);
 
-  },390);
+  }
 
-  // 애니메이션 정리
+  /* 물보라 */
 
-  setTimeout(() => {
+  setTimeout(()=>{
 
-    arm.classList.remove("throw");
-    fans.classList.remove("cheering");
+    const splash=document.createElement("div");
 
-    button.disabled = false;
-    busy = false;
+    splash.className="splash";
+    splash.style.left=(tx-27)+"px";
+    splash.style.top=(ty-20)+"px";
 
-  },1200);
+    arena.appendChild(splash);
+
+    setTimeout(()=>splash.remove(),600);
+
+    /* 관객 반응 */
+
+    target.classList.remove("hit");
+    void target.offsetWidth;
+    target.classList.add("hit");
+
+    score+=10;
+    hits++;
+
+    document.getElementById("score").textContent=score;
+
+    showToast("SPLASH! +10");
+
+    updateProgress();
+
+    if(hits>=3){
+
+      hits=0;
+      stage++;
+
+      document.getElementById("stageNumber")
+        .textContent=stage+" · 1-1";
+
+      showToast("STAGE CLEAR!");
+
+    }
+
+  },500);
+
+}
+
+/* 진행 상황 */
+
+function updateProgress(){
+
+  const items=document.querySelectorAll(".progress span");
+
+  items.forEach((el,i)=>{
+    el.classList.toggle("done",i<hits);
+  });
+
+}
+
+/* 안내 효과 */
+
+function showToast(message){
+
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+
+  toast.classList.remove("show");
+  void toast.offsetWidth;
+  toast.classList.add("show");
+
+}
+
+/* 메뉴 */
+
+function showRules(){
+
+  showToast("물병을 당겨서 놓으세요!");
+
+}
+
+function showRank(){
+
+  showToast("MY SCORE : "+score);
+
+}
+
+function toggleMusic(){
+
+  showToast("MUSIC 🎵");
+
+}
+
+function restart(){
+
+  score=0;
+  stage=1;
+  hits=0;
+
+  document.getElementById("score").textContent=0;
+  document.getElementById("stageNumber").textContent="1 · 1-1";
+
+  updateProgress();
+
+  document.getElementById("startScreen")
+    .classList.remove("hidden");
 
 }
 
 </script>
 
 </body>
-</html>
+  </html>
