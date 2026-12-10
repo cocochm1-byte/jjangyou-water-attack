@@ -1,4 +1,73 @@
-<!DOCTYPE  color:white;
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<title>JJANGYOU WATER ATTACK</title>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#08050e;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
+}
+
+.app{
+ width:100%;
+ max-width:480px;
+ height:100svh;
+ margin:auto;
+ position:relative;
+ overflow:hidden;
+ background:#130819;
+}
+
+.topbar{
+ height:85px;
+ padding:12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#100817;
+ border-bottom:1px solid #54254f;
+ position:relative;
+ z-index:20;
+}
+
+.stage-label{
+ background:#29122e;
+ border:1px solid #a33d9d;
+ border-radius:17px;
+ padding:9px 13px;
+ font-size:12px;
+ color:#ff8edb;
+}
+
+.stage-label strong{
+ display:block;
+ color:white;
+ font-size:17px;
+}
+
+.hud{
+ display:flex;
+ gap:7px;
+}
+
+.hud button{
+ width:39px;
+ height:43px;
+ border-radius:14px;
+ background:#25112d;
+ color:white;
  border:1px solid #67366c;
  font-size:18px;
 }
@@ -86,7 +155,7 @@
  transform:rotate(-12deg);
 }
 
-/* 힙노시스테라피 무대 로고 - 추가 */
+/* 힙노 로고 */
 
 .hypno-stage-logo{
  position:absolute;
@@ -529,8 +598,6 @@
  letter-spacing:4px;
 }
 
-/* 시작 화면 힙노 로고 - 추가 */
-
 .hypno-start-logo{
  width:125px;
  height:auto;
@@ -608,12 +675,157 @@
  100%{opacity:0;transform:translate(-50%,-70px) scale(1)}
 }
 
+/* =================================
+   온라인 랭킹 화면
+================================= */
+
+.rank-screen{
+ position:absolute;
+ inset:0;
+ z-index:70;
+ background:rgba(7,3,14,.94);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.rank-card{
+ width:100%;
+ max-height:90%;
+ overflow-y:auto;
+ padding:25px 18px;
+ border-radius:25px;
+ background:linear-gradient(145deg,#32113d,#13091f);
+ border:1px solid #a34b9d;
+ box-shadow:0 0 35px #a12b9c55;
+ text-align:center;
+}
+
+.rank-logo{
+ font-size:34px;
+ margin-bottom:5px;
+}
+
+.rank-card h2{
+ color:#ff8edb;
+ font-size:25px;
+ margin:5px 0;
+}
+
+.rank-subtitle{
+ color:#bda4c5;
+ font-size:12px;
+ margin-bottom:20px;
+}
+
+.rank-current{
+ padding:14px;
+ margin-bottom:15px;
+ border-radius:15px;
+ background:#ffffff0b;
+ border:1px solid #67366c;
+ color:#83eaff;
+ font-weight:bold;
+}
+
+.rank-form{
+ margin-bottom:18px;
+}
+
+.rank-form input{
+ width:100%;
+ padding:14px;
+ border-radius:12px;
+ border:1px solid #a34b9d;
+ background:#100817;
+ color:white;
+ font-size:16px;
+ outline:none;
+ text-align:center;
+}
+
+.rank-form input::placeholder{
+ color:#957b9c;
+}
+
+.rank-save-button{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ border:0;
+ border-radius:13px;
+ background:linear-gradient(90deg,#ff8edb,#f02c8c);
+ color:#250d29;
+ font-size:16px;
+ font-weight:bold;
+}
+
+.rank-status{
+ min-height:20px;
+ font-size:12px;
+ color:#8beaff;
+ margin:8px 0;
+}
+
+.rank-list{
+ text-align:left;
+ margin-top:12px;
+}
+
+.rank-item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 10px;
+ margin:7px 0;
+ border-radius:12px;
+ background:#ffffff0a;
+ border:1px solid #ffffff12;
+}
+
+.rank-left{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.rank-number{
+ width:28px;
+ font-weight:bold;
+ color:#ffcf55;
+}
+
+.rank-name{
+ font-size:14px;
+ color:white;
+ word-break:break-all;
+}
+
+.rank-score{
+ font-size:14px;
+ color:#83eaff;
+ font-weight:bold;
+}
+
+.rank-close{
+ width:100%;
+ padding:14px;
+ margin-top:18px;
+ border:1px solid #754276;
+ border-radius:14px;
+ background:#29122e;
+ color:white;
+ font-size:15px;
+}
+
 @media(max-height:700px){
  .arena{height:calc(100svh - 155px)}
  .hero{height:360px}
  .fan{height:145px}
  .bottom-ui{height:70px}
  .special-button{bottom:155px}
+ .rank-card{padding:18px 15px}
 }
 </style>
 </head>
@@ -629,6 +841,7 @@
  </div>
 
  <div class="hud">
+
   <div class="points">
    <span id="score">0</span> PT
   </div>
@@ -637,6 +850,7 @@
   <button onclick="showRank()">🏆</button>
   <button onclick="toggleMusic()" id="soundButton">♫</button>
   <button onclick="restart()">↻</button>
+
  </div>
 
 </header>
@@ -649,7 +863,6 @@
 
  <div class="stage-logo">DON'T STOP</div>
 
- <!-- 무대 배경 힙노 로고 추가 -->
  <img class="hypno-stage-logo"
  src="./1000033930-removebg-preview (1).png"
  alt="HYPNOSIS THERAPY">
@@ -696,11 +909,12 @@
 
 </div>
 
+<!-- 시작 화면 -->
+
 <div class="start-screen" id="startScreen">
 
  <div class="start-card">
 
-  <!-- 시작 화면 힙노 로고 추가 -->
   <img class="hypno-start-logo"
    src="./1000033930-removebg-preview (1).png"
    alt="HYPNOSIS THERAPY">
@@ -731,9 +945,77 @@
 
 </div>
 
+<!-- 온라인 랭킹 화면 -->
+
+<div class="rank-screen hidden" id="rankScreen">
+
+ <div class="rank-card">
+
+  <div class="rank-logo">🍄🏆</div>
+
+  <h2>GLOBAL RANKING</h2>
+
+  <div class="rank-subtitle">
+   JJANGYOU WATER ATTACK
+  </div>
+
+  <div class="rank-current">
+   MY SCORE : <span id="rankCurrentScore">0</span> PT
+  </div>
+
+  <div class="rank-form hidden" id="rankForm">
+
+   <input
+    id="nicknameInput"
+    type="text"
+    maxlength="12"
+    placeholder="닉네임을 입력해줘!">
+
+   <button class="rank-save-button"
+    onclick="saveRanking()">
+    점수 등록하기 🍄
+   </button>
+
+  </div>
+
+  <div class="rank-status" id="rankStatus">
+   랭킹을 불러오는 중...
+  </div>
+
+  <div class="rank-list" id="rankList"></div>
+
+  <button class="rank-close"
+   onclick="closeRank()">
+   돌아가기
+  </button>
+
+ </div>
+
+</div>
+
 </div>
 
 <script>
+
+/* =================================
+   SUPABASE 설정
+================================= */
+
+const SUPABASE_URL =
+"https://phraewojdrvwxrjadpwo.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_fKoEfHWHh1WfHX9AIX52HQ_L1VO-wqT";
+
+const RANK_TABLE = "jjangyou_water_scores";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let rankSaved=false;
+
 
 /* 기본 설정 */
 
@@ -762,6 +1044,7 @@ const heroImage=document.getElementById("heroImage");
 const fans=document.getElementById("fans");
 const aim=document.getElementById("aim");
 
+
 /* 짱유 포즈 */
 
 const poses={
@@ -783,6 +1066,7 @@ function setPose(name){
  void hero.offsetWidth;
  hero.classList.add("pose-change");
 }
+
 
 /* 효과음 */
 
@@ -903,6 +1187,7 @@ function soundSpecial(){
  });
 }
 
+
 /* 관객 생성 */
 
 for(let i=0;i<5;i++){
@@ -924,6 +1209,7 @@ for(let i=0;i<5;i++){
 
  fans.appendChild(fan);
 }
+
 
 /* 스테이지 */
 
@@ -963,6 +1249,7 @@ function updateStage(){
  }
 }
 
+
 /* 시작 */
 
 function startGame(){
@@ -977,6 +1264,7 @@ function startGame(){
  showToast("LET'S GO!");
 
 }
+
 
 /* 드래그 */
 
@@ -1030,6 +1318,7 @@ function updateAim(){
  aim.style.display="block";
 }
 
+
 /* 발사 */
 
 hero.addEventListener("pointerup",releaseBottle);
@@ -1075,6 +1364,7 @@ function releaseBottle(){
 
 }
 
+
 /* 물줄기 생성 */
 
 function createStream(sx,sy,tx,ty){
@@ -1114,6 +1404,7 @@ function createStream(sx,sy,tx,ty){
  }
 }
 
+
 /* 물보라 */
 
 function createSplash(x,y){
@@ -1128,6 +1419,7 @@ function createSplash(x,y){
 
  setTimeout(()=>splash.remove(),650);
 }
+
 
 /* 일반 공격 */
 
@@ -1222,6 +1514,7 @@ function shootWater(sx,sy,tx,ty){
 
 }
 
+
 /* 콤보 및 점수 */
 
 function registerHit(basePoints){
@@ -1260,6 +1553,7 @@ function registerHit(basePoints){
 
 }
 
+
 /* 콤보 표시 */
 
 function showCombo(n){
@@ -1274,6 +1568,7 @@ function showCombo(n){
  setTimeout(()=>el.remove(),950);
 
 }
+
 
 /* 황금 버섯 */
 
@@ -1315,6 +1610,7 @@ function spawnGold(){
 
 }
 
+
 /* 황금 버섯 명중 */
 
 function hitGold(){
@@ -1336,6 +1632,7 @@ function hitGold(){
  showToast("GOLDEN HIT! +50");
 
 }
+
 
 /* 특수 공격 */
 
@@ -1426,6 +1723,7 @@ function specialAttack(){
 
 }
 
+
 /* 스테이지 진행 */
 
 function updateProgress(){
@@ -1437,6 +1735,7 @@ function updateProgress(){
  });
 
 }
+
 
 /* 스테이지 클리어 */
 
@@ -1464,6 +1763,7 @@ function clearStage(){
 
 }
 
+
 /* 토스트 */
 
 function showToast(message){
@@ -1479,14 +1779,183 @@ function showToast(message){
 
 }
 
+
+/* =================================
+   온라인 랭킹 기능
+================================= */
+
+/* 랭킹창 열기 */
+
+async function showRank(){
+
+ const screen=document.getElementById("rankScreen");
+ const form=document.getElementById("rankForm");
+
+ screen.classList.remove("hidden");
+
+ document.getElementById("rankCurrentScore").textContent=score;
+
+ document.getElementById("rankStatus").textContent=
+  "랭킹을 불러오는 중...";
+
+ form.classList.toggle("hidden",score<=0||rankSaved);
+
+ await loadRankings();
+
+}
+
+
+/* 랭킹창 닫기 */
+
+function closeRank(){
+
+ document.getElementById("rankScreen").classList.add("hidden");
+
+}
+
+
+/* 점수 등록 */
+
+async function saveRanking(){
+
+ const input=document.getElementById("nicknameInput");
+
+ const nickname=input.value.trim();
+
+ const status=document.getElementById("rankStatus");
+
+ if(!nickname){
+  status.textContent="닉네임을 입력해줘! 🍄";
+  return;
+ }
+
+ if(score<=0){
+  status.textContent="먼저 게임을 플레이해줘!";
+  return;
+ }
+
+ if(rankSaved){
+  status.textContent="이미 등록한 점수야!";
+  return;
+ }
+
+ status.textContent="점수 등록 중...";
+
+ try{
+
+  const {error}=await db
+   .from(RANK_TABLE)
+   .insert({
+    nickname:nickname.slice(0,12),
+    score:score
+   });
+
+  if(error)throw error;
+
+  rankSaved=true;
+
+  document.getElementById("rankForm").classList.add("hidden");
+
+  status.textContent="🏆 점수 등록 완료!";
+
+  await loadRankings();
+
+ }catch(error){
+
+  console.error(error);
+
+  status.textContent="등록 실패: "+error.message;
+
+ }
+
+}
+
+
+/* TOP 10 불러오기 */
+
+async function loadRankings(){
+
+ const list=document.getElementById("rankList");
+
+ const status=document.getElementById("rankStatus");
+
+ try{
+
+  const {data,error}=await db
+   .from(RANK_TABLE)
+   .select("nickname, score")
+   .order("score",{ascending:false})
+   .limit(10);
+
+  if(error)throw error;
+
+  list.innerHTML="";
+
+  if(!data||data.length===0){
+
+   status.textContent="아직 등록된 랭킹이 없어!";
+
+   return;
+
+  }
+
+  status.textContent="🍄 TOP 10 PLAYERS";
+
+  data.forEach((item,index)=>{
+
+   const row=document.createElement("div");
+
+   row.className="rank-item";
+
+   const left=document.createElement("div");
+   left.className="rank-left";
+
+   const number=document.createElement("div");
+   number.className="rank-number";
+
+   number.textContent=
+    ["🥇","🥈","🥉"][index]||`${index+1}위`;
+
+   const name=document.createElement("div");
+   name.className="rank-name";
+
+   name.textContent=item.nickname;
+
+   const points=document.createElement("div");
+   points.className="rank-score";
+
+   points.textContent=item.score+" PT";
+
+   left.appendChild(number);
+   left.appendChild(name);
+
+   row.appendChild(left);
+   row.appendChild(points);
+
+   list.appendChild(row);
+
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  status.textContent="랭킹 연결 실패!";
+
+  list.innerHTML=
+   '<div style="font-size:12px;color:#ff8edb;padding:10px;">'+
+   error.message+
+   '</div>';
+
+ }
+
+}
+
+
 /* 메뉴 */
 
 function showRules(){
  showToast("짱유를 당겨서 놓으세요!");
-}
-
-function showRank(){
- showToast("MY SCORE : "+score);
 }
 
 function toggleMusic(){
@@ -1507,6 +1976,7 @@ function toggleMusic(){
 
 }
 
+
 /* 재시작 */
 
 function restart(){
@@ -1526,6 +1996,8 @@ function restart(){
 
  specialCharges=3;
 
+ rankSaved=false;
+
  if(goldTarget){
   goldTarget.element.remove();
   goldTarget=null;
@@ -1539,10 +2011,13 @@ function restart(){
  updateProgress();
  updateStage();
 
+ document.getElementById("rankScreen").classList.add("hidden");
+
  document.getElementById("startScreen").classList.remove("hidden");
 
 }
 
 </script>
 
-</body
+</body>
+</html>
