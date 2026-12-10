@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>JJANGYOU WATER ATTACK</title>
 
 <style>
-* { box-sizing:border-box; }
+
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -18,48 +22,66 @@ body {
 
 h1 {
   color:#ff4545;
-  font-size:28px;
+  font-size:30px;
   margin-top:30px;
+  letter-spacing:1px;
 }
 
-p { color:#bbb; }
+p {
+  color:#bbb;
+}
 
 .stage {
   position:relative;
   width:100%;
   max-width:430px;
   height:520px;
-  margin:20px auto;
+  margin:25px auto;
   overflow:hidden;
-  background:
-    radial-gradient(circle,#551414,#100b12 75%);
+  background:#000;
   border-radius:20px;
 }
 
-.person {
+/* 짱유 원본 캐릭터 */
+
+.character {
   position:absolute;
-  width:270px;
-  height:390px;
+  width:230px;
+  height:520px;
   bottom:0;
   left:50%;
   transform:translateX(-50%);
+  object-fit:cover;
+  object-position:4% center;
   transition:.15s;
 }
 
-.person.shake {
+.character.shake {
   animation:shake .25s infinite;
 }
 
 @keyframes shake {
-  0% { transform:translateX(-50%) rotate(-3deg); }
-  50% { transform:translateX(-50%) rotate(3deg); }
-  100% { transform:translateX(-50%) rotate(-3deg); }
+
+  0% {
+    transform:translateX(-50%) rotate(-3deg);
+  }
+
+  50% {
+    transform:translateX(-50%) rotate(3deg);
+  }
+
+  100% {
+    transform:translateX(-50%) rotate(-3deg);
+  }
+
 }
+
+/* 물방울 */
 
 .drop {
   position:absolute;
   left:50%;
-  top:38%;
+  top:45%;
   width:13px;
   height:20px;
   background:#8beaff;
@@ -70,15 +92,34 @@ p { color:#bbb; }
 }
 
 @keyframes fly {
+
   0% {
     transform:translate(-50%,-50%) scale(.3);
     opacity:1;
   }
+
   100% {
-    transform:translate(var(--dx),var(--dy)) scale(2.5);
+    transform:
+      translate(
+        calc(-50% + var(--dx)),
+        calc(-50% + var(--dy))
+      )
+      scale(2.5);
     opacity:0;
   }
+
 }
+
+/* 점수 */
+
+.count {
+  font-size:21px;
+  color:#8beaff;
+  margin:25px;
+  font-weight:bold;
+}
+
+/* 공격 버튼 */
 
 button {
   background:#e52e45;
@@ -87,170 +128,117 @@ button {
   color:white;
   font-size:21px;
   font-weight:bold;
-  padding:18px 35px;
+  padding:19px 35px;
   cursor:pointer;
-  box-shadow:0 5px 20px #e52e4555;
+  box-shadow:0 5px 25px #e52e4555;
 }
 
 button:active {
   transform:scale(.94);
 }
 
-.count {
-  font-size:18px;
-  color:#8beaff;
-  margin:20px;
+.footer {
+  margin-top:30px;
+  color:#aaa;
+  font-size:14px;
+  letter-spacing:2px;
 }
+
 </style>
 </head>
 
 <body>
 
 <h1>🍄 JJANGYOU 🍄</h1>
+
 <p>500ml WATER ATTACK!</p>
 
 <div class="stage" id="stage">
 
-<svg class="person" id="person"
-viewBox="0 0 270 390">
-
-<!-- 몸 -->
-<path d="M65 170 Q135 135 205 170
-L225 390 L45 390 Z"
-fill="#d99a7d"/>
-
-<!-- 목 -->
-<rect x="112" y="120" width="46" height="55"
-fill="#d99a7d"/>
-
-<!-- 얼굴 -->
-<ellipse cx="135" cy="85" rx="58" ry="67"
-fill="#e9b69a"/>
-
-<!-- 빨간 머리 -->
-<path d="M78 80 L65 25 L92 40 L90 5
-L120 35 L135 0 L151 36 L180 8
-L179 43 L207 25 L194 85
-Q135 40 78 80"
-fill="#ed173e"/>
-
-<!-- 흰 선글라스 -->
-<g fill="#211d25" stroke="white" stroke-width="6">
-<ellipse cx="108" cy="86" rx="25" ry="18"/>
-<ellipse cx="163" cy="86" rx="25" ry="18"/>
-</g>
-<path d="M133 85 L138 85"
-stroke="white" stroke-width="5"/>
-
-<!-- 입 -->
-<path d="M118 123 Q135 140 153 123"
-stroke="#8b4141" stroke-width="5"
-fill="none"/>
-
-<!-- 양팔 -->
-<path d="M65 175 Q30 190 85 245"
-stroke="#d99a7d" stroke-width="27"
-fill="none" stroke-linecap="round"/>
-
-<path d="M205 175 Q240 190 185 245"
-stroke="#d99a7d" stroke-width="27"
-fill="none" stroke-linecap="round"/>
-
-<!-- 몸 문신 -->
-<g fill="none" stroke="#29202a" stroke-width="3">
-<path d="M80 215 L100 200 L115 220 L100 238 Z"/>
-<path d="M170 210 L190 195 L205 220"/>
-<path d="M105 275 L130 250 L150 275"/>
-<path d="M155 300 L180 280 L195 310"/>
-</g>
-
-<!-- 목도리 -->
-<path d="M100 145 L170 145 L180 165
-L100 165 Z"
-fill="#171717"/>
-
-<path d="M155 155 L180 270"
-stroke="#eee" stroke-width="12"
-stroke-dasharray="15 10"/>
-
-<!-- 500ml 생수병 -->
-<g>
-<rect x="117" y="195" width="36" height="90"
-rx="9" fill="#9cecff"
-fill-opacity=".7"
-stroke="white" stroke-width="3"/>
-
-<rect x="125" y="180" width="20" height="18"
-rx="3" fill="#9cecff"/>
-
-<ellipse cx="135" cy="180" rx="10" ry="3"
-fill="white"/>
-
-<path d="M123 220 L147 220"
-stroke="white" stroke-width="3"/>
-<text x="135" y="250"
-font-size="10" fill="#187caa"
-text-anchor="middle">500ml</text>
-</g>
-
-<!-- 손 -->
-<circle cx="120" cy="235" r="15" fill="#e9b69a"/>
-<circle cx="150" cy="235" r="15" fill="#e9b69a"/>
-
-</svg>
+  <img
+    src="1796865607450.png"
+    class="character"
+    id="character"
+    alt="JJANGYOU"
+  >
 
 </div>
 
 <div class="count">
-💦 WATER HIT : <span id="score">0</span>
+
+  💦 WATER HIT :
+  <span id="score">0</span>
+
 </div>
 
 <button onclick="spray()">
-💦 짱유 물 뿌리기!!
+
+  💦 짱유 물 뿌리기!!
+
 </button>
 
-<p>DON'T STOP THE MUSIC 🍄</p>
+<div class="footer">
+
+  DON'T STOP THE MUSIC 🍄
+
+</div>
 
 <script>
+
 let score = 0;
 
 function spray() {
 
-  const stage = document.getElementById("stage");
-  const person = document.getElementById("person");
+  const stage =
+    document.getElementById("stage");
 
-  person.classList.add("shake");
+  const character =
+    document.getElementById("character");
 
-  for(let i=0;i<45;i++){
+  character.classList.add("shake");
 
-    const drop = document.createElement("div");
-    drop.className="drop";
+  for(let i=0; i<45; i++) {
 
-    const angle = Math.random()*Math.PI*2;
-    const distance = 100 + Math.random()*300;
+    const drop =
+      document.createElement("div");
+
+    drop.className = "drop";
+
+    const angle =
+      Math.random() * Math.PI * 2;
+
+    const distance =
+      100 + Math.random() * 300;
 
     drop.style.setProperty(
       "--dx",
-      Math.cos(angle)*distance+"px"
+      Math.cos(angle) * distance + "px"
     );
 
     drop.style.setProperty(
       "--dy",
-      Math.sin(angle)*distance+"px"
+      Math.sin(angle) * distance + "px"
     );
 
     stage.appendChild(drop);
 
-    setTimeout(()=>drop.remove(),1000);
+    setTimeout(() => {
+      drop.remove();
+    },1000);
+
   }
 
   score += 45;
-  document.getElementById("score").textContent=score;
 
-  setTimeout(()=>{
-    person.classList.remove("shake");
+  document.getElementById("score")
+    .textContent = score;
+
+  setTimeout(() => {
+    character.classList.remove("shake");
   },1000);
+
 }
+
 </script>
 
 </body>
