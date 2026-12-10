@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
 <title>JJANGYOU WATER ATTACK</title>
 
 <style>
@@ -14,7 +15,6 @@ body {
   color:white;
   font-family:Arial,sans-serif;
   overflow:hidden;
-  touch-action:pan-y;
 }
 
 .app {
@@ -27,7 +27,7 @@ body {
   background:#130819;
 }
 
-/* 상단 메뉴 */
+/* 상단 */
 
 .topbar {
   height:85px;
@@ -96,7 +96,7 @@ body {
     #100817 100%);
 }
 
-/* 무대 조명 */
+/* 조명 */
 
 .light {
   position:absolute;
@@ -128,11 +128,9 @@ body {
 }
 
 @keyframes lightMove {
-  from { transform:rotate(-15deg); }
-  to { transform:rotate(18deg); }
+  from {transform:rotate(-15deg);}
+  to {transform:rotate(18deg);}
 }
-
-/* 배경 글자 */
 
 .stage-logo {
   position:absolute;
@@ -146,15 +144,19 @@ body {
   transform:rotate(-12deg);
 }
 
-/* 짱유 */
+/* 짱유 캐릭터 */
 
 .hero {
   position:absolute;
   left:-5px;
   bottom:85px;
-  width:57%;
+  width:65%;
   height:440px;
-  z-index:4;
+  z-index:5;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:grab;
 }
 
 .hero img {
@@ -163,101 +165,22 @@ body {
   object-fit:contain;
   object-position:bottom;
   filter:drop-shadow(0 0 15px #000);
+  pointer-events:none;
 }
 
-/* 물병과 팔 */
-
-.throw-rig {
-  position:absolute;
-  left:29%;
-  bottom:265px;
-  width:125px;
-  height:155px;
-  z-index:8;
-  touch-action:none;
-  cursor:grab;
+.hero.dragging {
+  filter:drop-shadow(0 0 15px #65dfff);
 }
 
-.throw-rig.dragging {
-  cursor:grabbing;
+/* 캐릭터 등장 */
+
+.hero.pose-change img {
+  animation:posePop .18s ease-out;
 }
 
-.forearm {
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100px;
-  height:130px;
-}
-
-.forearm svg {
-  width:100%;
-  height:100%;
-}
-
-/* 물병 */
-
-.bottle {
-  position:absolute;
-  top:0;
-  left:48px;
-  width:43px;
-  height:105px;
-  border-radius:9px 9px 12px 12px;
-  background:linear-gradient(
-    90deg,
-    #56c7ed,
-    #b4f5ff,
-    #53c6eb
-  );
-  border:2px solid white;
-  box-shadow:0 0 15px #56dfff;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:#16799b;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.bottle:before {
-  content:"";
-  position:absolute;
-  top:-13px;
-  width:21px;
-  height:14px;
-  background:#69dfff;
-  border-radius:4px 4px 0 0;
-}
-
-.bottle:after {
-  content:"";
-  position:absolute;
-  top:30px;
-  width:27px;
-  height:3px;
-  background:white;
-}
-
-/* 팔 휘두르기 */
-
-.throw-rig.swing {
-  animation:swing .65s ease-in-out;
-}
-
-@keyframes swing {
-  0% {
-    transform:translate(0,0) rotate(0);
-  }
-  35% {
-    transform:translate(15px,-25px) rotate(-45deg);
-  }
-  65% {
-    transform:translate(30px,5px) rotate(30deg);
-  }
-  100% {
-    transform:translate(0,0) rotate(0);
-  }
+@keyframes posePop {
+  0% {transform:scale(.94);}
+  100% {transform:scale(1);}
 }
 
 /* 조준선 */
@@ -300,15 +223,18 @@ body {
   --dress:#593047;
 }
 
-.fan:nth-child(2) { --dress:#593047; }
+.fan:nth-child(2) {--dress:#593047;}
+
 .fan:nth-child(3) {
   --hair:#8b405c;
   --dress:#293d59;
 }
+
 .fan:nth-child(4) {
   --hair:#6b4930;
   --dress:#56372d;
 }
+
 .fan:nth-child(5) {
   --hair:#c28b43;
   --dress:#413052;
@@ -401,17 +327,27 @@ body {
   z-index:7;
 }
 
-/* 물 맞는 동작 */
+/* 관객 반응 */
 
 .fan.hit {
   animation:hit .6s ease-in-out;
 }
 
 @keyframes hit {
-  0% { transform:translateY(0) rotate(0); }
-  35% { transform:translateY(-35px) rotate(-12deg); }
-  65% { transform:translateY(-10px) rotate(12deg); }
-  100% { transform:translateY(0) rotate(0); }
+  0% {transform:translateY(0) rotate(0);}
+  35% {transform:translateY(-35px) rotate(-12deg);}
+  65% {transform:translateY(-10px) rotate(12deg);}
+  100% {transform:translateY(0) rotate(0);}
+}
+
+/* 응원 */
+
+.fans.cheering .fan {
+  animation:cheer .35s ease-in-out 3;
+}
+
+@keyframes cheer {
+  50% {transform:translateY(-12px);}
 }
 
 /* 물줄기 */
@@ -435,8 +371,14 @@ body {
 }
 
 @keyframes shoot {
-  0% { transform:rotate(var(--angle)) scaleX(0); opacity:1; }
-  100% { transform:rotate(var(--angle)) scaleX(1); opacity:0; }
+  0% {
+    transform:rotate(var(--angle)) scaleX(0);
+    opacity:1;
+  }
+  100% {
+    transform:rotate(var(--angle)) scaleX(1);
+    opacity:0;
+  }
 }
 
 /* 물방울 */
@@ -460,6 +402,8 @@ body {
   }
 }
 
+/* 물보라 */
+
 .splash {
   position:absolute;
   width:55px;
@@ -473,6 +417,7 @@ body {
   );
   z-index:14;
   animation:splash .5s ease-out forwards;
+  pointer-events:none;
 }
 
 @keyframes splash {
@@ -585,7 +530,7 @@ body {
   font-size:21px;
 }
 
-.hidden { display:none !important; }
+.hidden {display:none !important;}
 
 .toast {
   position:absolute;
@@ -606,17 +551,16 @@ body {
 }
 
 @keyframes toast {
-  0% { opacity:0; transform:translate(-50%,0) scale(.5); }
-  30% { opacity:1; transform:translate(-50%,-20px) scale(1.2); }
-  100% { opacity:0; transform:translate(-50%,-70px) scale(1); }
+  0% {opacity:0;transform:translate(-50%,0) scale(.5);}
+  30% {opacity:1;transform:translate(-50%,-20px) scale(1.2);}
+  100% {opacity:0;transform:translate(-50%,-70px) scale(1);}
 }
 
 @media(max-height:700px) {
-  .arena { height:calc(100svh - 155px); }
-  .hero { height:360px; }
-  .throw-rig { bottom:220px; }
-  .fan { height:145px; }
-  .bottom-ui { height:70px; }
+  .arena {height:calc(100svh - 155px);}
+  .hero {height:360px;}
+  .fan {height:145px;}
+  .bottom-ui {height:70px;}
 }
 </style>
 </head>
@@ -651,39 +595,24 @@ body {
 
   <div class="stage-logo">DON'T STOP</div>
 
-  <!-- 짱유 -->
+  <!-- 짱유 포즈 애니메이션 -->
 
-  <div class="hero">
-    <img src="./1796870221870.png">
-  </div>
+  <div class="hero" id="hero">
 
-  <!-- 물병과 팔 -->
-
-  <div class="throw-rig" id="throwRig">
-
-    <div class="forearm">
-      <svg viewBox="0 0 110 140">
-        <path d="M10 135 Q30 90 65 75"
-          stroke="#e9b394"
-          stroke-width="27"
-          fill="none"
-          stroke-linecap="round"/>
-        <ellipse cx="66" cy="72"
-          rx="19" ry="15"
-          fill="#e9b394"/>
-      </svg>
-    </div>
-
-    <div class="bottle" id="bottle">
-      500ml
-    </div>
+    <img
+      id="heroImage"
+      src="./1796870221870.png"
+      draggable="false"
+      alt="JJANGYOU">
 
   </div>
 
   <!-- 조준선 -->
 
   <svg class="aim-line" id="aimLine">
-    <line id="aim" x1="0" y1="0" x2="0" y2="0"
+    <line id="aim"
+      x1="0" y1="0"
+      x2="0" y2="0"
       style="display:none"/>
   </svg>
 
@@ -698,7 +627,7 @@ body {
 <div class="bottom-ui">
 
   <div class="instruction" id="instruction">
-    물병을 왼쪽 위로 당겼다가 놓아!
+    짱유를 왼쪽 위로 당겼다가 놓아!
   </div>
 
   <div class="progress" id="progress">
@@ -729,7 +658,7 @@ body {
     </p>
 
     <div class="rule">
-      ① 물병을 손가락으로 뒤로 당기기
+      ① 짱유를 손가락으로 뒤로 당기기
     </div>
 
     <div class="rule">
@@ -757,38 +686,76 @@ let stage = 1;
 let hits = 0;
 let busy = false;
 let dragging = false;
-let startX = 0;
-let startY = 0;
+
 let dragX = 0;
 let dragY = 0;
 
 const arena = document.getElementById("arena");
-const rig = document.getElementById("throwRig");
-const bottle = document.getElementById("bottle");
+const hero = document.getElementById("hero");
+const heroImage = document.getElementById("heroImage");
 const aim = document.getElementById("aim");
 const fans = document.getElementById("fans");
 
-/* 버섯단 생성 */
+/* 짱유 이미지 */
 
-const colors = [
-  "#573047",
-  "#293d59",
-  "#56372d",
-  "#413052",
-  "#493047"
-];
+const poses = {
+
+  idle:
+    "./1796870221870.png",
+
+  hold:
+    "./1796872840974.png",
+
+  raise:
+    "./1796873018666.png",
+
+  finish:
+    "./1796873106257.png",
+
+  spray:
+    "./20261210_122641.png"
+
+};
+
+/* 이미지 미리 불러오기 */
+
+Object.values(poses).forEach(src => {
+
+  const img = new Image();
+  img.src = src;
+
+});
+
+/* 포즈 변경 */
+
+function setPose(name){
+
+  heroImage.src = poses[name];
+
+  hero.classList.remove("pose-change");
+
+  void hero.offsetWidth;
+
+  hero.classList.add("pose-change");
+
+}
+
+/* 버섯단 생성 */
 
 for(let i=0;i<5;i++){
 
   const fan = document.createElement("div");
-  fan.className = "fan";
+
+  fan.className="fan";
 
   fan.innerHTML = `
     <div class="fan-hair"></div>
     <div class="fan-face"></div>
     <div class="mushroom-cap"></div>
     <div class="fan-dress"></div>
-    ${i===0
+
+    ${
+      i===0
       ? '<img class="flag" src="./1796867635419.png">'
       : '<img class="lightstick" src="./1796867670521.png">'
     }
@@ -809,64 +776,65 @@ function startGame(){
 
 }
 
-/* 조작 시작 */
+/* 드래그 시작 */
 
-bottle.addEventListener("pointerdown",function(e){
+hero.addEventListener("pointerdown",function(e){
 
   if(busy) return;
 
   e.preventDefault();
 
-  dragging = true;
+  dragging=true;
 
-  const r = rig.getBoundingClientRect();
+  hero.setPointerCapture(e.pointerId);
 
-  startX = r.left;
-  startY = r.top;
+  hero.classList.add("dragging");
 
-  dragX = 0;
-  dragY = 0;
+  setPose("hold");
 
-  rig.classList.add("dragging");
+  dragX=0;
+  dragY=0;
 
-  bottle.setPointerCapture(e.pointerId);
+  document.getElementById("instruction")
+    .textContent="조준하고 손가락을 놓아!";
 
 });
 
-/* 물병 당기기 */
+/* 드래그 이동 */
 
-bottle.addEventListener("pointermove",function(e){
+hero.addEventListener("pointermove",function(e){
 
   if(!dragging) return;
 
-  const dx = e.clientX - (startX + 68);
-  const dy = e.clientY - (startY + 45);
+  e.preventDefault();
 
-  dragX = Math.max(-65,Math.min(30,dx));
-  dragY = Math.max(-65,Math.min(35,dy));
+  const r=hero.getBoundingClientRect();
 
-  rig.style.transform =
-    `translate(${dragX}px,${dragY}px)`;
+  const originX=r.left+hero.clientWidth*.72;
+  const originY=r.top+hero.clientHeight*.45;
 
-  updateAim();
+  dragX=Math.max(-100,Math.min(100,e.clientX-originX));
+  dragY=Math.max(-100,Math.min(100,e.clientY-originY));
+
+  updateAim(originX,originY);
 
 });
 
 /* 조준선 */
 
-function updateAim(){
+function updateAim(x,y){
 
-  const r = rig.getBoundingClientRect();
-  const a = arena.getBoundingClientRect();
+  const a=arena.getBoundingClientRect();
 
-  const x = r.left - a.left + 70 + dragX;
-  const y = r.top - a.top + 45 + dragY;
+  const sx=x-a.left;
+  const sy=y-a.top;
 
-  const tx = x - dragX * 3;
-  const ty = y - dragY * 3;
+  const tx=Math.max(20,Math.min(a.width-20,sx-dragX*2.5));
+  const ty=Math.max(20,Math.min(a.height-20,sy-dragY*2.5));
 
-  aim.setAttribute("x1",x);
-  aim.setAttribute("y1",y);
+  aim.setAttribute("x1",sx);
+  aim.setAttribute("y1",sy);
+
   aim.setAttribute("x2",tx);
   aim.setAttribute("y2",ty);
 
@@ -874,96 +842,122 @@ function updateAim(){
 
 }
 
-/* 물병 놓기 */
+/* 손가락 놓기 */
 
-bottle.addEventListener("pointerup",releaseBottle);
-bottle.addEventListener("pointercancel",releaseBottle);
+hero.addEventListener("pointerup",releaseBottle);
+
+hero.addEventListener("pointercancel",releaseBottle);
 
 function releaseBottle(){
 
   if(!dragging) return;
 
-  dragging = false;
-  busy = true;
+  dragging=false;
+  busy=true;
 
-  rig.classList.remove("dragging");
+  hero.classList.remove("dragging");
+
   aim.style.display="none";
 
-  const a = arena.getBoundingClientRect();
+  const a=arena.getBoundingClientRect();
+  const r=hero.getBoundingClientRect();
 
-  const r = rig.getBoundingClientRect();
+  const sx=r.left-a.left+hero.clientWidth*.72;
+  const sy=r.top-a.top+hero.clientHeight*.45;
 
-  const sx = r.left - a.left + 70 + dragX;
-  const sy = r.top - a.top + 45 + dragY;
-
-  const targetX = sx - dragX * 3;
-  const targetY = sy - dragY * 3;
-
-  /* 팔 휘두르기 */
-
-  rig.style.transform = "";
-
-  rig.classList.remove("swing");
-  void rig.offsetWidth;
-  rig.classList.add("swing");
-
-  /* 목표 관객 선택 */
-
-  const fanList = [...fans.children];
-
-  const index = Math.max(
-    0,
-    Math.min(
-      4,
-      Math.round(targetX / a.width * 5 - 0.5)
-    )
+  const tx=Math.max(
+    20,
+    Math.min(a.width-20,sx-dragX*2.5)
   );
 
-  const target = fanList[index];
-  const fr = target.getBoundingClientRect();
+  const ty=Math.max(
+    20,
+    Math.min(a.height-20,sy-dragY*2.5)
+  );
 
-  const tx = fr.left + fr.width/2 - a.left;
-  const ty = fr.top + 55 - a.top;
+  /* 물병 들어 올리기 */
 
-  /* 물줄기 발사 */
+  setPose("raise");
 
-  setTimeout(()=>{
+  document.getElementById("instruction")
+    .textContent="WATER ATTACK!";
 
-    shootWater(sx,sy,tx,ty,target);
-
-  },220);
-
-  /* 원위치 */
+  /* 물 뿌리기 */
 
   setTimeout(()=>{
 
-    rig.classList.remove("swing");
-    rig.style.transform="";
+    setPose("spray");
+
+    shootWater(sx,sy,tx,ty);
+
+  },300);
+
+  /* 피니시 */
+
+  setTimeout(()=>{
+
+    setPose("finish");
+
+  },850);
+
+  /* 기본 자세 */
+
+  setTimeout(()=>{
+
+    setPose("idle");
 
     busy=false;
 
-  },1100);
+    document.getElementById("instruction")
+      .textContent="짱유를 왼쪽 위로 당겼다가 놓아!";
+
+  },1450);
 
 }
 
 /* 물 공격 */
 
-function shootWater(sx,sy,tx,ty,target){
+function shootWater(sx,sy,tx,ty){
 
-  const dx = tx-sx;
-  const dy = ty-sy;
+  const fanList=[...fans.children];
 
-  const distance = Math.hypot(dx,dy);
-  const angle = Math.atan2(dy,dx)*180/Math.PI;
+  const a=arena.getBoundingClientRect();
 
-  const stream = document.createElement("div");
+  const index=Math.max(
+    0,
+    Math.min(
+      4,
+      Math.round(tx/a.width*5-.5)
+    )
+  );
+
+  const target=fanList[index];
+
+  const fr=target.getBoundingClientRect();
+
+  const fx=fr.left+fr.width/2-a.left;
+  const fy=fr.top+55-a.top;
+
+  /* 물줄기 */
+
+  const dx=fx-sx;
+  const dy=fy-sy;
+
+  const distance=Math.hypot(dx,dy);
+  const angle=Math.atan2(dy,dx)*180/Math.PI;
+
+  const stream=document.createElement("div");
 
   stream.className="water-stream";
 
   stream.style.left=sx+"px";
   stream.style.top=sy+"px";
   stream.style.width=distance+"px";
-  stream.style.setProperty("--angle",angle+"deg");
+
+  stream.style.setProperty(
+    "--angle",
+    angle+"deg"
+  );
 
   arena.appendChild(stream);
 
@@ -971,7 +965,7 @@ function shootWater(sx,sy,tx,ty,target){
 
   /* 물방울 */
 
-  for(let i=0;i<30;i++){
+  for(let i=0;i<45;i++){
 
     const drop=document.createElement("div");
 
@@ -982,12 +976,12 @@ function shootWater(sx,sy,tx,ty,target){
 
     drop.style.setProperty(
       "--dx",
-      (dx+Math.random()*70-35)+"px"
+      (dx+Math.random()*80-40)+"px"
     );
 
     drop.style.setProperty(
       "--dy",
-      (dy+Math.random()*70-35)+"px"
+      (dy+Math.random()*80-40)+"px"
     );
 
     arena.appendChild(drop);
@@ -1003,8 +997,9 @@ function shootWater(sx,sy,tx,ty,target){
     const splash=document.createElement("div");
 
     splash.className="splash";
-    splash.style.left=(tx-27)+"px";
-    splash.style.top=(ty-20)+"px";
+
+    splash.style.left=(fx-27)+"px";
+    splash.style.top=(fy-20)+"px";
 
     arena.appendChild(splash);
 
@@ -1013,13 +1008,24 @@ function shootWater(sx,sy,tx,ty,target){
     /* 관객 반응 */
 
     target.classList.remove("hit");
+
     void target.offsetWidth;
+
     target.classList.add("hit");
+
+    fans.classList.add("cheering");
+
+    setTimeout(()=>{
+      fans.classList.remove("cheering");
+    },1100);
+
+    /* 점수 */
 
     score+=10;
     hits++;
 
-    document.getElementById("score").textContent=score;
+    document.getElementById("score")
+      .textContent=score;
 
     showToast("SPLASH! +10");
 
@@ -1037,23 +1043,25 @@ function shootWater(sx,sy,tx,ty,target){
 
     }
 
-  },500);
+  },450);
 
 }
 
-/* 진행 상황 */
+/* 진행 표시 */
 
 function updateProgress(){
 
   const items=document.querySelectorAll(".progress span");
 
   items.forEach((el,i)=>{
+
     el.classList.toggle("done",i<hits);
+
   });
 
 }
 
-/* 안내 효과 */
+/* 효과 메시지 */
 
 function showToast(message){
 
@@ -1062,7 +1070,9 @@ function showToast(message){
   toast.textContent=message;
 
   toast.classList.remove("show");
+
   void toast.offsetWidth;
+
   toast.classList.add("show");
 
 }
@@ -1071,7 +1081,7 @@ function showToast(message){
 
 function showRules(){
 
-  showToast("물병을 당겨서 놓으세요!");
+  showToast("짱유를 당겨서 놓으세요!");
 
 }
 
@@ -1087,14 +1097,23 @@ function toggleMusic(){
 
 }
 
+/* 재시작 */
+
 function restart(){
 
   score=0;
   stage=1;
   hits=0;
+  busy=false;
+  dragging=false;
 
-  document.getElementById("score").textContent=0;
-  document.getElementById("stageNumber").textContent="1 · 1-1";
+  setPose("idle");
+
+  document.getElementById("score")
+    .textContent=0;
+
+  document.getElementById("stageNumber")
+    .textContent="1 · 1-1";
 
   updateProgress();
 
@@ -1106,4 +1125,4 @@ function restart(){
 </script>
 
 </body>
-  </html>
+</html>
