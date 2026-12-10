@@ -39,14 +39,15 @@ h1 {
   margin:auto;
   overflow:hidden;
   border-radius:25px;
-  background:
-    radial-gradient(ellipse at center,
+  background:radial-gradient(
+    ellipse at center,
     #461025 0%,
     #1b0b19 65%,
-    #100b12 100%);
+    #100b12 100%
+  );
 }
 
-/* 뒤쪽 버섯 로고 */
+/* 배경 버섯 로고 */
 
 .back-logo {
   position:absolute;
@@ -56,46 +57,38 @@ h1 {
   width:190px;
   height:190px;
   object-fit:contain;
-  opacity:.13;
+  opacity:.12;
 }
 
 /* 짱유 */
 
 .hero {
   position:absolute;
-  top:75px;
+  top:20px;
   left:50%;
   transform:translateX(-50%);
-  height:455px;
-  width:215px;
+  width:300px;
+  height:490px;
   z-index:2;
 }
 
-.hero-window {
+.hero img {
   width:100%;
   height:100%;
-  overflow:hidden;
-  position:relative;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 0 12px #000);
 }
 
-.hero-window img {
-  position:absolute;
-  left:0;
-  top:0;
-  height:100%;
-  width:auto;
-  max-width:none;
-}
-
-/* 물병 던지는 손 */
+/* 물병 손 */
 
 .water-arm {
   position:absolute;
-  width:125px;
-  height:190px;
-  right:-65px;
-  bottom:100px;
-  z-index:4;
+  width:105px;
+  height:155px;
+  right:5px;
+  top:310px;
+  z-index:5;
   transform-origin:20% 85%;
 }
 
@@ -105,36 +98,28 @@ h1 {
 }
 
 .water-arm.throw {
-  animation:throw  .55s ease-in-out;
+  animation:throw .55s ease-in-out;
 }
 
 @keyframes throw {
-  0% {
-    transform:rotate(0);
-  }
-  35% {
-    transform:rotate(-40deg) translateY(-15px);
-  }
-  65% {
-    transform:rotate(15deg);
-  }
-  100% {
-    transform:rotate(0);
-  }
+  0% {transform:rotate(0);}
+  35% {transform:rotate(-40deg) translateY(-15px);}
+  65% {transform:rotate(15deg);}
+  100% {transform:rotate(0);}
 }
 
 /* 버섯단 */
 
 .fans {
   position:absolute;
-  bottom:15px;
+  bottom:12px;
   left:0;
   width:100%;
   display:flex;
   justify-content:space-around;
   align-items:flex-end;
-  z-index:6;
   padding:0 5px;
+  z-index:6;
 }
 
 .fan {
@@ -143,53 +128,57 @@ h1 {
   height:190px;
   --hair:#49302d;
   --dress:#56334b;
+  --skin:#f1c09d;
 }
 
-.fan:nth-child(2) {
-  --hair:#49302d;
-  --dress:#573047;
-}
-
-.fan:nth-child(3) {
-  --hair:#8b405c;
-  --dress:#293d59;
-}
-
-.fan:nth-child(4) {
-  --hair:#6b4930;
-  --dress:#56372d;
-}
-
-.fan:nth-child(5) {
-  --hair:#c28b43;
-  --dress:#413052;
-}
-
-/* 머리카락 */
+/* 머리 */
 
 .hair {
   position:absolute;
-  top:38px;
+  top:30px;
   left:50%;
   transform:translateX(-50%);
-  width:62px;
-  height:76px;
+  width:66px;
+  height:75px;
   background:var(--hair);
   border-radius:45% 45% 35% 35%;
+  z-index:1;
+}
+
+.hair:before {
+  content:"";
+  position:absolute;
+  top:-5px;
+  left:5px;
+  width:55px;
+  height:30px;
+  background:var(--hair);
+  border-radius:50%;
+}
+
+.hair:after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:-5px;
+  width:15px;
+  height:45px;
+  background:var(--hair);
+  border-radius:50%;
 }
 
 /* 얼굴 */
 
 .face {
   position:absolute;
-  top:45px;
+  top:42px;
   left:50%;
   transform:translateX(-50%);
   width:55px;
   height:63px;
   border-radius:45%;
-  background:#f1c09d;
-  z-index:2;
+  background:var(--skin);
+  z-index:3;
 }
 
 .eye {
@@ -220,10 +209,10 @@ h1 {
 
 .cap {
   position:absolute;
-  top:10px;
+  top:7px;
   left:50%;
   transform:translateX(-50%);
-  width:75px;
+  width:76px;
   height:48px;
   background:
     radial-gradient(circle at 25% 35%,white 0 5px,transparent 6px),
@@ -231,7 +220,20 @@ h1 {
     radial-gradient(circle at 80% 65%,white 0 4px,transparent 5px),
     #ed4053;
   border-radius:60% 60% 30% 30%;
-  z-index:4;
+  z-index:5;
+}
+
+/* 목 */
+
+.neck {
+  position:absolute;
+  top:94px;
+  left:50%;
+  transform:translateX(-50%);
+  width:19px;
+  height:17px;
+  background:var(--skin);
+  z-index:2;
 }
 
 /* 옷 */
@@ -246,16 +248,17 @@ h1 {
   background:var(--dress);
   border-radius:20px 20px 5px 5px;
   clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);
+  z-index:2;
 }
 
 /* 팔 */
 
 .arm {
   position:absolute;
-  top:105px;
+  top:108px;
   width:12px;
   height:49px;
-  background:#efbc9d;
+  background:var(--skin);
   border-radius:20px;
   z-index:3;
 }
@@ -270,31 +273,53 @@ h1 {
   transform:rotate(-25deg);
 }
 
-/* 깃발 */
+/* 머리색과 옷 색 */
+
+.fan:nth-child(2) {
+  --hair:#49302d;
+  --dress:#573047;
+}
+
+.fan:nth-child(3) {
+  --hair:#8b405c;
+  --dress:#293d59;
+}
+
+.fan:nth-child(4) {
+  --hair:#6b4930;
+  --dress:#56372d;
+}
+
+.fan:nth-child(5) {
+  --hair:#c28b43;
+  --dress:#413052;
+}
+
+/* 깃발 - 한 명만 */
 
 .flag {
   position:absolute;
-  width:155px;
-  height:165px;
+  width:145px;
+  height:155px;
   object-fit:contain;
-  left:-35px;
-  top:-32px;
-  z-index:8;
+  left:-43px;
+  top:15px;
+  z-index:4;
 }
 
 /* 응원봉 */
 
 .lightstick {
   position:absolute;
-  width:48px;
-  height:85px;
+  width:43px;
+  height:78px;
   object-fit:contain;
-  right:-9px;
-  top:57px;
+  right:-5px;
+  top:76px;
   z-index:8;
 }
 
-/* 버섯단 응원 동작 */
+/* 응원 동작 */
 
 .fans.cheering .fan {
   animation:cheer .35s ease-in-out 3;
@@ -374,7 +399,8 @@ button:active {
   }
 
   .hero {
-    height:410px;
+    height:440px;
+    width:270px;
   }
 
   .count {
@@ -398,164 +424,169 @@ button:active {
 <img class="back-logo"
 src="./1000033930-removebg-preview%20(1).png">
 
-<!-- 짱유 한 명 -->
+<!-- 짱유 : 누끼 이미지 한 장만 -->
 
 <div class="hero">
+  <img src="./1796870221870.png">
+</div>
 
-  <div class="hero-window">
-    <img src="./1796865607450.png">
-  </div>
+<!-- 물병 손 -->
 
-  <!-- 물병 던지는 손동작 -->
+<div class="water-arm" id="waterArm">
 
-  <div class="water-arm" id="waterArm">
+<svg viewBox="0 0 150 190">
 
-    <svg viewBox="0 0 150 190">
+<path d="M115 190 Q100 140 82 105"
+stroke="#e9b394"
+stroke-width="29"
+fill="none"
+stroke-linecap="round"/>
 
-      <!-- 팔 -->
-      <path d="M115 190 Q100 140 82 105"
-      stroke="#e9b394"
-      stroke-width="29"
-      fill="none"
-      stroke-linecap="round"/>
+<g transform="rotate(-25 75 70)">
 
-      <!-- 물병 -->
-      <g transform="rotate(-25 75 70)">
+<rect x="57" y="28"
+width="36" height="88"
+rx="9"
+fill="#8beaff"
+fill-opacity=".8"
+stroke="white"
+stroke-width="3"/>
 
-        <rect x="57" y="28"
-        width="36" height="88"
-        rx="9"
-        fill="#8beaff"
-        fill-opacity=".8"
-        stroke="white"
-        stroke-width="3"/>
+<rect x="65" y="12"
+width="20" height="18"
+rx="3"
+fill="#8beaff"/>
 
-        <rect x="65" y="12"
-        width="20" height="18"
-        rx="3"
-        fill="#8beaff"/>
+<path d="M61 50 L89 50"
+stroke="white"
+stroke-width="3"/>
 
-        <path d="M61 50 L89 50"
-        stroke="white"
-        stroke-width="3"/>
+<text x="75" y="85"
+text-anchor="middle"
+font-size="10"
+fill="#16799b">500ml</text>
 
-        <text x="75" y="85"
-        text-anchor="middle"
-        font-size="10"
-        fill="#16799b">500ml</text>
+</g>
 
-      </g>
+<ellipse cx="84" cy="103"
+rx="20" ry="15"
+fill="#e9b394"
+transform="rotate(-25 84 103)"/>
 
-      <!-- 손 -->
-      <ellipse cx="84" cy="103"
-      rx="20" ry="15"
-      fill="#e9b394"
-      transform="rotate(-25 84 103)"/>
-
-    </svg>
-
-  </div>
+</svg>
 
 </div>
 
-<!-- 버섯단 관객 5명 -->
+<!-- 버섯단 5명 -->
 
 <div class="fans" id="fans">
 
-  <!-- 1번 : 깃발 담당 -->
+<!-- 깃발 담당 한 명 -->
 
-  <div class="fan flag-holder">
+<div class="fan">
 
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
+<div class="hair"></div>
+<div class="face">
+<i class="eye"></i>
+<i class="eye right"></i>
+<i class="mouth"></i>
+</div>
+<div class="neck"></div>
+<div class="cap"></div>
+<div class="dress"></div>
+<i class="arm left"></i>
+<i class="arm right"></i>
 
-    <img class="flag"
-    src="./1796867635419.png">
-
-  </div>
-
-  <!-- 2번 -->
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-  <!-- 3번 -->
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-  <!-- 4번 -->
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
-
-  <!-- 5번 -->
-
-  <div class="fan">
-    <div class="hair"></div>
-    <div class="face">
-      <i class="eye"></i>
-      <i class="eye right"></i>
-      <i class="mouth"></i>
-    </div>
-    <div class="cap"></div>
-    <div class="dress"></div>
-    <i class="arm left"></i>
-    <i class="arm right"></i>
-
-    <img class="lightstick"
-    src="./1796867670521.png">
-  </div>
+<img class="flag"
+src="./1796867635419.png">
 
 </div>
 
+<!-- 두 번째 -->
+
+<div class="fan">
+
+<div class="hair"></div>
+<div class="face">
+<i class="eye"></i>
+<i class="eye right"></i>
+<i class="mouth"></i>
+</div>
+<div class="neck"></div>
+<div class="cap"></div>
+<div class="dress"></div>
+<i class="arm left"></i>
+<i class="arm right"></i>
+
+<img class="lightstick"
+src="./1796867670521.png">
+
+</div>
+
+<!-- 세 번째 -->
+
+<div class="fan">
+
+<div class="hair"></div>
+<div class="face">
+<i class="eye"></i>
+<i class="eye right"></i>
+<i class="mouth"></i>
+</div>
+<div class="neck"></div>
+<div class="cap"></div>
+<div class="dress"></div>
+<i class="arm left"></i>
+<i class="arm right"></i>
+
+<img class="lightstick"
+src="./1796867670521.png">
+
+</div>
+
+<!-- 네 번째 -->
+
+<div class="fan">
+
+<div class="hair"></div>
+<div class="face">
+<i class="eye"></i>
+<i class="eye right"></i>
+<i class="mouth"></i>
+</div>
+<div class="neck"></div>
+<div class="cap"></div>
+<div class="dress"></div>
+<i class="arm left"></i>
+<i class="arm right"></i>
+
+<img class="lightstick"
+src="./1796867670521.png">
+
+</div>
+
+<!-- 다섯 번째 -->
+
+<div class="fan">
+
+<div class="hair"></div>
+<div class="face">
+<i class="eye"></i>
+<i class="eye right"></i>
+<i class="mouth"></i>
+</div>
+<div class="neck"></div>
+<div class="cap"></div>
+<div class="dress"></div>
+<i class="arm left"></i>
+<i class="arm right"></i>
+
+<img class="lightstick"
+src="./1796867670521.png">
+
+</div>
+
+</div>
 </div>
 
 <div class="count">
@@ -576,58 +607,56 @@ let score = 0;
 
 function spray() {
 
-  const stage = document.getElementById("stage");
-  const arm = document.getElementById("waterArm");
-  const fans = document.getElementById("fans");
+const stage = document.getElementById("stage");
+const arm = document.getElementById("waterArm");
+const fans = document.getElementById("fans");
 
-  arm.classList.remove("throw");
-  void arm.offsetWidth;
-  arm.classList.add("throw");
+arm.classList.remove("throw");
+void arm.offsetWidth;
+arm.classList.add("throw");
 
-  fans.classList.remove("cheering");
-  void fans.offsetWidth;
-  fans.classList.add("cheering");
+fans.classList.remove("cheering");
+void fans.offsetWidth;
+fans.classList.add("cheering");
 
-  // 물방울 생성
+for(let i=0;i<45;i++){
 
-  for(let i=0;i<45;i++){
+const drop = document.createElement("div");
 
-    const drop = document.createElement("div");
+drop.className = "drop";
 
-    drop.className = "drop";
+drop.style.left = "60%";
+drop.style.top = "48%";
 
-    drop.style.left = "60%";
-    drop.style.top = "48%";
+const angle = Math.random()*Math.PI*2;
+const distance = 100+Math.random()*280;
 
-    const angle = Math.random()*Math.PI*2;
-    const distance = 100+Math.random()*280;
+drop.style.setProperty(
+"--dx",
+Math.cos(angle)*distance+"px"
+);
 
-    drop.style.setProperty(
-      "--dx",
-      Math.cos(angle)*distance+"px"
-    );
+drop.style.setProperty(
+"--dy",
+Math.sin(angle)*distance+"px"
+);
 
-    drop.style.setProperty(
-      "--dy",
-      Math.sin(angle)*distance+"px"
-    );
+stage.appendChild(drop);
 
-    stage.appendChild(drop);
+setTimeout(()=>{
+drop.remove();
+},1000);
 
-    setTimeout(()=>{
-      drop.remove();
-    },1000);
+}
 
-  }
+score += 45;
 
-  score += 45;
+document.getElementById("score").textContent = score;
 
-  document.getElementById("score").textContent = score;
-
-  setTimeout(()=>{
-    arm.classList.remove("throw");
-    fans.classList.remove("cheering");
-  },1000);
+setTimeout(()=>{
+arm.classList.remove("throw");
+fans.classList.remove("cheering");
+},1000);
 
 }
 
