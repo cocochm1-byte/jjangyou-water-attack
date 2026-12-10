@@ -151,6 +151,21 @@ body{
  transform:rotate(-12deg);
 }
 
+/* 힙노시스테라피 무대 로고 - 추가 */
+
+.hypno-stage-logo{
+ position:absolute;
+ top:13%;
+ right:7%;
+ width:135px;
+ height:auto;
+ object-fit:contain;
+ opacity:.28;
+ z-index:2;
+ pointer-events:none;
+ filter:drop-shadow(0 0 10px #d78bff);
+}
+
 /* 짱유 */
 
 .hero{
@@ -579,6 +594,16 @@ body{
  letter-spacing:4px;
 }
 
+/* 시작 화면 힙노 로고 - 추가 */
+
+.hypno-start-logo{
+ width:125px;
+ height:auto;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 18px;
+}
+
 .start-card h1{
  font-size:40px;
  line-height:1.1;
@@ -689,6 +714,11 @@ body{
 
  <div class="stage-logo">DON'T STOP</div>
 
+ <!-- 무대 배경 힙노 로고 추가 -->
+ <img class="hypno-stage-logo"
+ src="./1000033930-removebg-preview (1).png"
+ alt="HYPNOSIS THERAPY">
+
  <div class="hero" id="hero">
   <img
    id="heroImage"
@@ -734,6 +764,11 @@ body{
 <div class="start-screen" id="startScreen">
 
  <div class="start-card">
+
+  <!-- 시작 화면 힙노 로고 추가 -->
+  <img class="hypno-start-logo"
+   src="./1000033930-removebg-preview (1).png"
+   alt="HYPNOSIS THERAPY">
 
   <small>HYPNOSIS THERAPY GAME</small>
 
@@ -1165,8 +1200,6 @@ function shootWater(sx,sy,tx,ty){
 
  soundWater();
 
- /* 황금 버섯 우선 판정 */
-
  if(goldTarget){
 
   const distance=Math.hypot(tx-goldTarget.x,ty-goldTarget.y);
@@ -1187,8 +1220,6 @@ function shootWater(sx,sy,tx,ty){
  const a=arena.getBoundingClientRect();
 
  const list=[...fans.children];
-
- /* 조준 위치와 가까운 관객 3명 선택 */
 
  const targets=list.map((fan,index)=>{
 
@@ -1216,8 +1247,6 @@ function shootWater(sx,sy,tx,ty){
    y:hr.top-a.top+hr.height*.43
   }
  ];
-
- /* 양쪽에서 3명 방향으로 발사 */
 
  targets.forEach(target=>{
 
