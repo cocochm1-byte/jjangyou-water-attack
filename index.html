@@ -1618,11 +1618,11 @@ function updateStage(){
 
  /* 황금 버섯 */
 
- if(stage>=3&&!goldTarget){
+if(stage>=3){
 
-  setTimeout(spawnGold,1500);
+ scheduleGoldForStage();
 
- }
+}
 
 }
 
@@ -2095,13 +2095,42 @@ function showCombo(n){
    황금 버섯
 ================================= */
 
+/* 황금 버섯 랜덤 등장 */
+
+function scheduleGoldForStage(){
+
+ if(window.goldSpawnTimer) clearTimeout(window.goldSpawnTimer);
+
+ if(!started||stage<3||goldTarget)return;
+
+ const delay=4000+Math.random()*5000;
+
+ window.goldSpawnTimer=setTimeout(()=>{
+
+  window.goldSpawnTimer=null;
+
+  spawnGold();
+
+ },delay);
+
+}
+
+
 function spawnGold(){
 
- if(!started||stage<3||goldTarget||busy)return;
+ if(!started||stage<3||goldTarget)return;
 
- const x=arena.clientWidth*(.2+Math.random()*.6);
+ if(busy){
 
- const y=arena.clientHeight*.40;
+  scheduleGoldForStage();
+
+  return;
+
+ }
+
+ const x=arena.clientWidth*(.15+Math.random()*.7);
+
+ const y=arena.clientHeight*(.30+Math.random()*.25);
 
  const gold=document.createElement("div");
 
@@ -2115,20 +2144,11 @@ function spawnGold(){
 
  arena.appendChild(gold);
 
- goldTarget={
-
-  x,
-
-  y,
-
-  element:gold
-
- };
+ goldTarget={x,y,element:gold};
 
  showToast("GOLDEN MUSHROOM!");
 
  soundGold();
-
 
  setTimeout(()=>{
 
@@ -2137,6 +2157,8 @@ function spawnGold(){
    gold.remove();
 
    goldTarget=null;
+
+   scheduleGoldForStage();
 
   }
 
@@ -2158,6 +2180,7 @@ function hitGold(){
  goldTarget.element.remove();
 
  goldTarget=null;
+ scheduleGoldForStage();
 
  createSplash(x,y);
 
