@@ -1888,27 +1888,57 @@ function createSplash(x,y){
    일반 공격
 ================================= */
 
+/* =================================
+   일반 공격 - 실제 조준 판정
+================================= */
+
 function shootWater(sx,sy,tx,ty){
 
  soundWater();
 
 
- /* 황금 버섯 공격 */
+ /* 물줄기와 목표물 사이 거리 계산 */
+
+ function distanceToLine(px,py){
+
+  const dx=tx-sx;
+  const dy=ty-sy;
+
+  const length=dx*dx+dy*dy;
+
+  if(length===0){
+
+   return Math.hypot(px-sx,py-sy);
+
+  }
+
+  const t=Math.max(0,Math.min(1,
+   ((px-sx)*dx+(py-sy)*dy)/length
+  ));
+
+  const nearestX=sx+t*dx;
+  const nearestY=sy+t*dy;
+
+  return Math.hypot(
+   px-nearestX,
+   py-nearestY
+  );
+
+ }
+
+
+ /* 황금 버섯 명중 판정 */
 
  if(goldTarget){
 
-  const distance=Math.hypot(
-   tx-goldTarget.x,
-   ty-goldTarget.y
+  const distance=distanceToLine(
+   goldTarget.x,
+   goldTarget.y
   );
 
-  if(distance<100){
+  if(distance<45){
 
-   const gx=goldTarget.x;
-
-   const gy=goldTarget.y;
-
-   createStream(sx,sy,gx,gy);
+   createStream(sx,sy,tx,ty);
 
    setTimeout(()=>hitGold(),600);
 
@@ -1919,14 +1949,16 @@ function shootWater(sx,sy,tx,ty){
  }
 
 
+ /* 실제 조준 방향으로 물줄기 발사 */
+
+ createStream(sx,sy,tx,ty);
+
+
+ /* 물줄기에 맞은 버섯단만 선택 */
+
  const a=arena.getBoundingClientRect();
 
- const list=[...fans.children];
-
-
- /* 가까운 버섯단 선택 */
-
- const targets=list.map((fan,index)=>{
+ const targets=[...fans.children].map(fan=>{
 
   const r=fan.getBoundingClientRect();
 
@@ -1934,59 +1966,35 @@ function shootWater(sx,sy,tx,ty){
 
    fan,
 
-   index,
-
    x:r.left+r.width/2-a.left,
 
-   y:r.top+55-a.top
+   y:r.top+55-a.top,
+
+   radius:Math.max(28,Math.min(42,r.width*.42))
 
   };
 
- }).sort((p,q)=>
-  Math.abs(p.x-tx)-Math.abs(q.x-tx)
- ).slice(0,3);
+ }).filter(target=>{
 
-
- const hr=hero.getBoundingClientRect();
-
- const sources=[
-
-  {
-
-   x:hr.left-a.left+hr.width*.20,
-
-   y:hr.top-a.top+hr.height*.43
-
-  },
-
-  {
-
-   x:hr.left-a.left+hr.width*.82,
-
-   y:hr.top-a.top+hr.height*.43
-
-  }
-
- ];
-
-
- targets.forEach(target=>{
-
-  sources.forEach(source=>{
-
-   createStream(
-    source.x,
-    source.y,
-    target.x,
-    target.y
-   );
-
-  });
+  return distanceToLine(
+   target.x,
+   target.y
+  )<=target.radius;
 
  });
 
 
+ /* 명중 결과 */
+
  setTimeout(()=>{
+
+  if(targets.length===0){
+
+   showToast("MISS!");
+
+   return;
+
+  }
 
   soundSplash();
 
@@ -2009,6 +2017,7 @@ function shootWater(sx,sy,tx,ty){
    ()=>fans.classList.remove("cheering"),
    1100
   );
+
 
   registerHit(30);
 
