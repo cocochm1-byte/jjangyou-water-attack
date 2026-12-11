@@ -2120,13 +2120,6 @@ function spawnGold(){
 
  if(!started||stage<3||goldTarget)return;
 
- if(busy){
-
-  scheduleGoldForStage();
-
-  return;
-
- }
 
  const x=arena.clientWidth*(.15+Math.random()*.7);
 
